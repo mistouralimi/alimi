@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALIMI Mistourath - Portfolio Professionnel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: #0a0a0a;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 30px rgba(212, 175, 55, 0.2);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 3rem;
+            padding: 0 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37, #ffd700);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: #d4af37;
+            border-radius: 50%;
+            animation: float 15s infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-100px) translateX(50px); }
+            50% { transform: translateY(-200px) translateX(-50px); }
+            75% { transform: translateY(-100px) translateX(100px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .hero-text {
+            animation: slideInLeft 1s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffd700, #d4af37, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        .hero-text .description {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #cccccc;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #d4af37, #ffd700);
+            color: #000000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, #ffd700, #d4af37);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+        }
+
+        .cta-button.secondary:hover {
+            background: #d4af37;
+            color: #000000;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: slideInRight 1s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .image-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+        }
+
+        .image-container::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            background: linear-gradient(135deg, #d4af37, #ffd700);
+            border-radius: 50%;
+            animation: rotate 10s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #000000;
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        section h2 {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #ffd700, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        /* About Section */
+        .about-content {
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text strong {
+            color: #d4af37;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .info-item {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid #d4af37;
+            transition: all 0.3s;
+        }
+
+        .info-item:hover {
+            transform: translateX(10px);
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .info-item strong {
+            color: #d4af37;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Skills Section */
+        #competences {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            border-color: #d4af37;
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.4);
+        }
+
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-card h3 {
+            color: #d4af37;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            color: #cccccc;
+            transition: all 0.3s;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .skill-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .skill-card li:hover {
+            color: #d4af37;
+            padding-left: 2rem;
+        }
+
+        .skill-card li:last-child {
+            border-bottom: none;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: all 0.6s;
+            transform: rotate(45deg);
+        }
+
+        .project-card:hover::before {
+            top: 100%;
+            left: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            border-color: #d4af37;
+            box-shadow: 0 25px 70px rgba(212, 175, 55, 0.4);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, #d4af37, #ffd700);
+            padding: 2.5rem;
+            color: #000000;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-header h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .project-content {
+            padding: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-content p {
+            margin-bottom: 1rem;
+            color: #cccccc;
+            line-height: 1.8;
+        }
+
+        .project-content strong {
+            color: #d4af37;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #d4af37;
+            text-transform: uppercase;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1rem;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateX(10px);
+        }
+
+        .contact-item svg {
+            width: 28px;
+            height: 28px;
+            fill: #d4af37;
+        }
+
+        .contact-item span {
+            color: #cccccc;
+            font-size: 1.1rem;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 2.5rem;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            font-size: 1.1rem;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5);
+        }
+
+        .contact-form {
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: rgba(26, 26, 26, 0.5);
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+            background: rgba(26, 26, 26, 0.8);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #d4af37, #ffd700);
+            color: #000000;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: #000000;
+            color: #cccccc;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 2px solid #d4af37;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer .heart {
+            color: #d4af37;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .image-container {
+                width: 300px;
+                height: 300px;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            section {
+                padding: 4rem 1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="particles">
+            <div class="particle" style="width: 4px; height: 4px; left: 10%; top: 20%; animation-delay: 0s;"></div>
+            <div class="particle" style="width: 6px; height: 6px; left: 80%; top: 40%; animation-delay: 2s;"></div>
+            <div class="particle" style="width: 3px; height: 3px; left: 50%; top: 60%; animation-delay: 4s;"></div>
+            <div class="particle" style="width: 5px; height: 5px; left: 30%; top: 80%; animation-delay: 1s;"></div>
+            <div class="particle" style="width: 4px; height: 4px; left: 70%; top: 15%; animation-delay: 3s;"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>ALIMI<br>Mistourath</h1>
+                <p class="subtitle">Étudiant en Génie Télécommunication & TiCs</p>
+                <p class="description">
+                    Passionné par les nouvelles technologies et le développement web. 
+                    Je crée des solutions innovantes avec créativité et professionnalisme.
+                </p>
+                <div class="cta-buttons">
+                    <a href="https://wa.me/22957754868" class="cta-button" target="_blank">
+                        <span>💬</span> Me Contacter
+                    </a>
+                    <a href="#projets" class="cta-button secondary">
+                        <span>🚀</span> Mes Projets
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-container">
+                    <!-- Remplacez "image/profil.jpg" par le chemin exact de votre photo -->
+                    <img src="image/profil.jpg" alt="ALIMI Mistourath" onerror="this.src='https://via.placeholder.com/400x400/1a1a1a/d4af37?text=Photo+Profil'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="apropos">
+        <h2>À Propos de Moi</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>
+                    Bonjour ! Je suis <strong>Mistourath ALIMI</strong>, étudiant en Licence 3 de Génie Télécommunication et Technologies de l'Information et de la Communication à l'<strong>Université Catholique de l'Afrique de l'Ouest (UCAO-UUC)</strong>.
+                </p>
+                <p>
+                    Passionné par le <strong>développement web</strong> et les <strong>nouvelles technologies</strong>, je m'efforce de créer des solutions numériques innovantes qui répondent aux besoins actuels du marché. Mon parcours académique m'a permis d'acquérir des compétences solides en programmation et en réseau.
+                </p>
+                <p>
+                    Doté d'un <strong>esprit créatif</strong>, d'un <strong>sens aigu de l'organisation</strong> et d'une grande capacité à travailler en équipe, je suis constamment à la recherche de nouveaux défis pour enrichir mes compétences et contribuer à des projets ambitieux.
+                </p>
+                <p>
+                    Mon objectif est de devenir un <strong>expert en télécommunications</strong> et de participer activement à la transformation digitale en Afrique et dans le monde.
+                </p>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>📅 Date de Naissance</strong>
+                    <span>01 Juillet 2004</span>
+                </div>
+                <div class="info-item">
+                    <strong>🌍 Nationalité</strong>
+                    <span>Béninoise</span>
+                </div>
+                <div class="info-item">
+                    <strong>📍 Localisation</strong>
+                    <span>Agblangandan, Cotonou, Bénin</span>
+                </div>
+                <div class="info-item">
+                    <strong>🎓 Formation</strong>
+                    <span>Licence 3 - Génie Télécom & TiCs</span>
+                </div>
+                <div class="info-item">
+                    <strong>🏛️ Université</strong>
+                    <span>UCAO-UUC</span>
+                </div>
+                <div class="info-item">
+                    <strong>📧 Email</strong>
+                    <span>mistourarhalimi@gmail.com</span>
+                </div>
+                <div class="info-item">
+                    <strong>📱 Téléphone</strong>
+                    <span>+229 47 814 052</span>
+                </div>
+                <div class="info-item">
+                    <strong>🗣️ Langues</strong>
+                    <span>Français, Anglais, Yoruba , Fon</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="competences">
+        <h2>Mes Compétences</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>💻 Développement Web</h3>
+                <ul>
+                    <li>HTML5 - Structure sémantique</li>
+                    <li>CSS3 - Design moderne & animations</li>
+                    <li>JavaScript - Interactivité dynamique</li>
+                    <li>Sites vitrines professionnels</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>⚙️ Programmation</h3>
+                <ul>
+                    <li>Java - Programmation orientée objet</li>
+                    <li>Langage C - Programmation système</li>
+                    <li>Résolution de problèmes</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>🎨 Design & Créativité</h3>
+                <ul>
+                    <li>Adobe Photoshop - Retouche photo</li>
+                    <li>Graphisme professionnel</li>
+                    <li>Identité visuelle</li>
+                    <li>Design thinking</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>🤖 Intelligence Artificielle</h3>
+                <ul>
+                    <li>Claude AI - Assistant avancé</li>
+                    <li>Deepseek - Analyse de données</li>
+                    <li>Grok - Automatisation</li>
+                    <li>Intégration IA dans projets</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>🌐 Langues</h3>
+                <ul>
+                    <li>Français - Courant (Lu, écrit, parlé)</li>
+                    <li>Anglais - Notions de conversation</li>
+                    <li>Yoruba - Courant (Lu, écrit, parlé)</li>
+                   <li>Fon - Courant (parlé)</li>
+                    <li>Communication multilingue</li>
+                    <li>Adaptation culturelle</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>🎯 Soft Skills</h3>
+                <ul>
+                    <li>Esprit d'équipe collaboratif</li>
+                    <li>Sens de l'organisation</li>
+                    <li>Créativité et innovation</li>
+                    <li>Ponctualité et rigueur</li>
+                    <li>Dynamisme et proactivité</li>
+                    <li>Aisance relationnelle</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projets">
+        <h2>Mes Réalisations</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>🐰 Site Vitrine Cuniculture</h3>
+                </div>
+                <div class="project-content">
+                    <p><strong>Description :</strong> Conception et développement d'un site web professionnel pour une entreprise spécialisée dans l'élevage de lapins (cuniculture). Ce projet met en valeur l'activité de l'entreprise avec une interface moderne et attractive.</p>
+                    <p><strong>Technologies utilisées :</strong> HTML5, CSS3, JavaScript</p>
+                    <p><strong>Fonctionnalités :</strong></p>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li>✓ Design responsive et moderne</li>
+                        <li>✓ Présentation des services</li>
+                        <li>✓ Galerie photos professionnelle</li>
+                        <li>✓ Formulaire de contact</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>🏢 Site Web Entreprise (Stage)</h3>
+                </div>
+                <div class="project-content">
+                    <p><strong>Description :</strong> Site vitrine d'entreprise réalisé durant mon stage professionnel. Ce projet avait pour objectif de renforcer l'image de marque de la société et de mettre en avant ses services auprès d'une clientèle ciblée.</p>
+                    <p><strong>Technologies utilisées :</strong> HTML5, CSS3, JavaScript</p>
+                    <p><strong>Réalisations :</strong></p>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li>✓ Interface responsive et intuitive</li>
+                        <li>✓ Optimisation SEO</li>
+                        <li>✓ Design professionnel</li>
+                        <li>✓ Mise en valeur des services</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>📱 Portfolio Personnel Dynamique</h3>
+                </div>
+                <div class="project-content">
+                    <p><strong>Description :</strong> Portfolio interactif et moderne présentant mes compétences, réalisations et parcours professionnel. Conçu avec un design élégant noir et or, reflétant le professionnalisme et l'innovation.</p>
+                    <p><strong>Technologies utilisées :</strong> HTML5, CSS3, JavaScript</p>
+                    <p><strong>Points forts :</strong></p>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li>✓ Animations fluides et modernes</li>
+                        <li>✓ Design responsive premium</li>
+                        <li>✓ Interface intuitive</li>
+                        <li>✓ Intégration WhatsApp & Email</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Me Contacter</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Entrons en contact !</h3>
+                <p style="color: #cccccc; margin-bottom: 2rem; line-height: 1.8;">
+                    N'hésitez pas à me contacter pour toute opportunité de collaboration, 
+                    stage, projet ou simplement pour échanger sur les nouvelles technologies.
+                </p>
+                <div class="contact-item">
+                    <svg fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <span>mistourarhalimi@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <svg fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                    <span>+229 47 814 052 / +229 57 754 868</span>
+                </div>
+                <div class="contact-item">
+                    <svg fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    <span>Maison DOSSOU Salimanth, Agblangandan, Cotonou</span>
+                </div>
+                <a href="https://wa.me/22947814052?text=Bonjour%20Mistourath%2C%20je%20souhaite%20discuter%20avec%20vous" class="whatsapp-btn" target="_blank">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                    Discuter sur WhatsApp
+                </a>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nom Complet</label>
+                        <input type="text" id="name" placeholder="Votre nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Adresse Email</label>
+                        <input type="email" id="email" placeholder="votre@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Sujet</label>
+                        <input type="text" id="subject" placeholder="Sujet de votre message" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Écrivez votre message ici..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">📧 Envoyer le Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 <strong style="color: #d4af37;">ALIMI Mistourath</strong>. Tous droits réservés.</p>
+        <p>Développé avec passion par Mistourath <span class="heart">💛</span></p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Étudiant en Génie Télécommunication & TiCs | UCAO-UUC</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling pour la navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Gestion du formulaire de contact - Envoie vers l'email
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Création du lien mailto avec les informations du formulaire
+            const mailtoLink = `mailto:mistourarhalimi@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+                'Nom: ' + name + '\n' +
+                'Email: ' + email + '\n\n' +
+                'Message:\n' + message
+            )}`;
+            
+            // Ouvre le client email
+            window.location.href = mailtoLink;
+            
+            // Réinitialise le formulaire après 1 seconde
+            setTimeout(() => {
+                this.reset();
+                alert('Votre client email va s\'ouvrir. Merci de votre message ! 😊');
+            }, 1000);
+        });
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer tous les éléments avec animation
+        document.querySelectorAll('.skill-card, .project-card, .about-content').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
