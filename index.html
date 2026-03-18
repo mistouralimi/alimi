@@ -3,1287 +3,1023 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ALIMI Mistourath — Développeur Web & Génie Télécom</title>
+    <title>ALIMI Mistourath — Développeur Web & Génie Télécom | Bénin</title>
+
+    <!-- ══ SEO ══ -->
+    <meta name="description" content="Portfolio d'ALIMI Mistourath — Développeur Web et étudiant en Génie Télécom & TICs au Bénin. Spécialisé en HTML5, CSS3, JavaScript, Java et intelligence artificielle.">
+    <meta name="keywords" content="ALIMI Mistourath, développeur web Bénin, génie télécom, portfolio, HTML CSS JavaScript, Java, programmation Bénin, développeur Cotonou">
+    <meta name="author" content="ALIMI Mistourath">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#00F0FF">
+
+    <!-- ══ OPEN GRAPH ══ -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ALIMI Mistourath — Développeur Web & Génie Télécom">
+    <meta property="og:description" content="Passionné par les nouvelles technologies, je conçois des solutions numériques innovantes. Basé au Bénin — orienté vers l'Afrique et le monde.">
+    <meta property="og:image" content="image_professionel_de_mistourath.jpg">
+    <meta property="og:url" content="https://mistouralimi.github.io/alimi/">
+    <meta property="og:site_name" content="ALIMI Mistourath Portfolio">
+    <meta property="og:locale" content="fr_FR">
+
+    <!-- ══ TWITTER CARD ══ -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ALIMI Mistourath — Développeur Web & Génie Télécom">
+    <meta name="twitter:description" content="Passionné par les nouvelles technologies, je conçois des solutions numériques innovantes. Basé au Bénin.">
+    <meta name="twitter:image" content="image_professionel_de_mistourath.jpg">
+
+    <!-- ══ SCHEMA.ORG ══ -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "ALIMI Mistourath",
+        "jobTitle": "Développeur Web & Étudiant Génie Télécom",
+        "url": "https://mistouralimi.github.io/alimi/",
+        "image": "image_professionel_de_mistourath.jpg",
+        "email": "mistourarhalimi@gmail.com",
+        "telephone": "+22947814052",
+        "nationality": "Béninoise",
+        "address": { "@type": "PostalAddress", "addressCountry": "BJ", "addressLocality": "Bénin" },
+        "sameAs": [
+            "https://github.com/mistouralimi/alimi",
+            "https://www.linkedin.com/in/mistoura-akimey-04a710331"
+        ],
+        "knowsAbout": ["HTML5","CSS3","JavaScript","Java","Réseaux","Télécommunications","Adobe Photoshop","Intelligence Artificielle","Cybersécurité"]
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --gold: #C9A84C;
-            --gold-light: #E8C96A;
-            --gold-pale: #F5E6B8;
-            --black: #0A0805;
-            --dark: #111009;
-            --surface: #161410;
-            --surface2: #1D1B14;
-            --text: #E8E0D0;
-            --muted: #8A8070;
-            --border: rgba(201,168,76,0.18);
+            --cyan:    #00F0FF;
+            --green:   #00FF88;
+            --purple:  #7B2FFF;
+            --black:   #020408;
+            --text:    #C8D8E8;
+            --muted:   #8AABB8;
+            --border:  rgba(0,240,255,0.15);
+            --border2: rgba(0,240,255,0.07);
         }
-
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
         html { scroll-behavior: smooth; }
-
         body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--black);
+            font-family: 'Space Grotesk', sans-serif;
+            background: #020408;
             color: var(--text);
             overflow-x: hidden;
             cursor: none;
         }
+        body::after {
+            content:''; position:fixed; inset:0;
+            background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+            pointer-events:none; z-index:9001;
+        }
 
-        /* Custom cursor */
-        .cursor {
-            position: fixed;
-            width: 8px; height: 8px;
-            background: var(--gold);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
-            transition: transform 0.15s ease;
-            transform: translate(-50%, -50%);
+        /* ── LOADER ── */
+        #loader {
+            position:fixed; inset:0; z-index:9999;
+            background:#020408;
+            display:flex; flex-direction:column;
+            align-items:center; justify-content:center; gap:2rem;
         }
-        .cursor-ring {
-            position: fixed;
-            width: 36px; height: 36px;
-            border: 1.5px solid var(--gold);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9998;
-            transition: transform 0.35s ease, width 0.3s, height 0.3s, opacity 0.3s;
-            transform: translate(-50%, -50%);
-            opacity: 0.5;
-        }
-        a:hover ~ .cursor-ring, button:hover ~ .cursor-ring { width: 55px; height: 55px; opacity: 1; }
+        #loader canvas { position:absolute; inset:0; width:100%; height:100%; }
+        .loader-content { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:1.5rem; }
+        .loader-logo { font-family:'Syne',sans-serif; font-size:3.5rem; font-weight:800; color:#fff; letter-spacing:-2px; }
+        .loader-logo span { color:var(--cyan); }
+        .loader-sub { font-family:'Share Tech Mono',monospace; font-size:0.78rem; letter-spacing:4px; color:var(--green); text-transform:uppercase; }
+        .loader-bar-wrap { width:300px; height:2px; background:rgba(0,240,255,0.1); overflow:hidden; }
+        .loader-bar { height:100%; width:0; background:linear-gradient(90deg,var(--green),var(--cyan)); box-shadow:0 0 10px var(--cyan); transition:width 0.1s linear; }
+        .loader-pct { font-family:'Share Tech Mono',monospace; font-size:1.4rem; color:var(--cyan); text-shadow:0 0 20px var(--cyan); }
+        .loader-msg { font-family:'Share Tech Mono',monospace; font-size:0.72rem; color:var(--muted); letter-spacing:2px; height:1em; }
+        #loader.hide { animation:loaderFade 0.8s forwards; }
+        @keyframes loaderFade { to { opacity:0; pointer-events:none; visibility:hidden; } }
 
-        /* ── NAVIGATION ── */
-        nav {
-            position: fixed;
-            top: 0; width: 100%; z-index: 100;
-            padding: 1.4rem 4rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: transparent;
-            transition: all 0.5s ease;
-        }
-        nav.scrolled {
-            background: rgba(10,8,5,0.92);
-            backdrop-filter: blur(20px);
-            padding: 1rem 4rem;
-            border-bottom: 1px solid var(--border);
-        }
-        .nav-logo {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.5rem;
-            letter-spacing: 3px;
-            color: var(--gold);
-            text-decoration: none;
-        }
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-        .nav-links a {
-            font-size: 0.78rem;
-            font-weight: 500;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--muted);
-            text-decoration: none;
-            transition: color 0.3s;
+        /* ── MATRIX ── */
+        #matrix-canvas { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; opacity:0.45; }
+
+        /* z-index */
+        nav { position:relative; z-index:500; }
+        section,.stats-bar,#apropos,#competences,#projets,#parcours,#contact,footer { position:relative; z-index:1; }
+        .cursor { z-index:9999; }
+        .cursor-ring { z-index:9998; }
+
+        /* ── CURSOR ── */
+        .cursor { position:fixed; width:6px; height:6px; background:var(--cyan); border-radius:50%; pointer-events:none; transform:translate(-50%,-50%); box-shadow:0 0 8px var(--cyan),0 0 20px var(--cyan); }
+        .cursor-ring { position:fixed; width:32px; height:32px; border:1px solid var(--cyan); border-radius:2px; pointer-events:none; transform:translate(-50%,-50%) rotate(45deg); opacity:0.5; transition:width .3s,height .3s,opacity .3s; }
+        .cursor-ring.hover { width:52px; height:52px; opacity:1; background:rgba(0,240,255,0.05); }
+
+        /* ── NAV ── */
+        nav { position:fixed; top:0; width:100%; display:flex; align-items:center; justify-content:space-between; padding:1.4rem 4rem; transition:all 0.4s; }
+        nav.scrolled { background:rgba(2,4,8,0.95); backdrop-filter:blur(20px); padding:1rem 4rem; border-bottom:1px solid var(--border); }
+        .nav-logo { font-family:'Share Tech Mono',monospace; font-size:1rem; color:var(--cyan); text-decoration:none; letter-spacing:3px; display:flex; align-items:center; gap:0.6rem; }
+        .nav-logo::before { content:'>'; color:var(--green); animation:blink 1.2s step-end infinite; }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+        .nav-links { display:flex; list-style:none; gap:2rem; align-items:center; }
+        .nav-links a { font-family:'Share Tech Mono',monospace; font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color 0.3s; }
+        .nav-links a:hover { color:var(--cyan); }
+        .nav-cta-link { padding:0.5rem 1.4rem !important; border:1px solid var(--cyan) !important; color:var(--cyan) !important; clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%); transition:background 0.3s,color 0.3s !important; }
+        .nav-cta-link:hover { background:var(--cyan) !important; color:var(--black) !important; }
+        .nav-social { display:flex; align-items:center; justify-content:center; width:34px; height:34px; border:1px solid var(--border); color:var(--muted) !important; clip-path:polygon(5px 0%,100% 0%,calc(100% - 5px) 100%,0% 100%); transition:all 0.3s !important; }
+        .nav-social:hover { border-color:var(--cyan) !important; color:var(--cyan) !important; background:rgba(0,240,255,0.08); }
+
+        /* ── LANG SWITCHER DROPDOWN ── */
+        .lang-switcher {
             position: relative;
         }
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px; left: 0;
-            width: 0; height: 1px;
-            background: var(--gold);
-            transition: width 0.3s;
+        .lang-current {
+            font-family:'Share Tech Mono',monospace; font-size:0.75rem;
+            letter-spacing:2px; text-transform:uppercase;
+            color:var(--cyan); background:transparent;
+            border:none; cursor:pointer;
+            display:flex; align-items:center; gap:0.5rem;
+            padding:0.3rem 0; transition:opacity 0.3s;
         }
-        .nav-links a:hover { color: var(--gold); }
-        .nav-links a:hover::after { width: 100%; }
-
-        .nav-cta {
-            padding: 0.6rem 1.6rem;
-            border: 1px solid var(--gold);
-            color: var(--gold) !important;
-            border-radius: 2px;
-            font-size: 0.78rem !important;
-            letter-spacing: 2px !important;
-            text-transform: uppercase;
-            transition: background 0.3s, color 0.3s !important;
+        .lang-current:hover { opacity:0.75; }
+        .lang-current::after {
+            content:'▾';
+            font-size:0.7rem; color:var(--muted);
+            transition:transform 0.3s;
         }
-        .nav-cta:hover {
-            background: var(--gold) !important;
-            color: var(--black) !important;
+        .lang-switcher.open .lang-current::after {
+            transform:rotate(180deg);
         }
-        .nav-cta::after { display: none !important; }
+        .lang-dropdown {
+            position:absolute; top:calc(100% + 0.8rem); right:0;
+            background:rgba(4,8,14,0.97);
+            border:1px solid var(--border);
+            backdrop-filter:blur(20px);
+            min-width:110px;
+            clip-path:polygon(0 0,100% 0,100% 100%,8px 100%,0 calc(100% - 8px));
+            overflow:hidden;
+            opacity:0; pointer-events:none;
+            transform:translateY(-6px);
+            transition:opacity 0.25s, transform 0.25s;
+            z-index:999;
+        }
+        .lang-switcher.open .lang-dropdown {
+            opacity:1; pointer-events:all;
+            transform:translateY(0);
+        }
+        .lang-option {
+            font-family:'Share Tech Mono',monospace; font-size:0.72rem;
+            letter-spacing:2px; text-transform:uppercase;
+            padding:0.75rem 1.2rem;
+            color:var(--muted); cursor:pointer;
+            display:flex; align-items:center; gap:0.7rem;
+            transition:all 0.2s; border:none; background:transparent;
+            width:100%; text-align:left;
+            border-bottom:1px solid var(--border2);
+        }
+        .lang-option:last-child { border-bottom:none; }
+        .lang-option:hover { color:var(--cyan); background:rgba(0,240,255,0.06); padding-left:1.5rem; }
+        .lang-option.active { color:var(--cyan); }
+        .lang-option.active::before {
+            content:'●'; font-size:0.4rem;
+            color:var(--green);
+            text-shadow:0 0 6px var(--green);
+        }
+        .lang-option:not(.active)::before { content:'○'; font-size:0.4rem; color:var(--muted); }
 
         /* ── HERO ── */
-        #accueil {
-            min-height: 100vh;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            position: relative;
-            overflow: hidden;
-        }
+        #accueil { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; position:relative; overflow:hidden; }
+        .hero-grid-bg { position:absolute; inset:0; background-image:linear-gradient(rgba(0,240,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,0.04) 1px,transparent 1px); background-size:60px 60px; mask-image:radial-gradient(ellipse at 50% 50%,black 30%,transparent 80%); z-index:0; }
+        .orb { position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; z-index:0; }
+        .orb-1 { width:500px; height:500px; background:rgba(0,240,255,0.06); top:-100px; left:-100px; }
+        .orb-2 { width:400px; height:400px; background:rgba(123,47,255,0.08); bottom:-100px; right:200px; }
+        .hero-left { display:flex; flex-direction:column; justify-content:center; padding:10rem 5rem 5rem; position:relative; z-index:2; }
+        .hero-tag { font-family:'Share Tech Mono',monospace; font-size:0.78rem; color:var(--green); letter-spacing:3px; margin-bottom:1.8rem; display:flex; align-items:center; gap:1rem; }
+        .hero-tag::before { content:''; width:30px; height:1px; background:var(--green); box-shadow:0 0 8px var(--green); }
+        .hero-name { font-family:'Syne',sans-serif; font-size:clamp(4rem,8vw,8rem); font-weight:800; line-height:0.9; letter-spacing:-2px; color:#fff; margin-bottom:0.3rem; }
+        .glitch { position:relative; display:inline-block; }
+        .glitch::before,.glitch::after { content:attr(data-text); position:absolute; top:0; left:0; width:100%; height:100%; }
+        .glitch::before { color:var(--cyan); animation:glitch1 4s infinite; clip-path:polygon(0 30%,100% 30%,100% 55%,0 55%); }
+        .glitch::after  { color:var(--purple); animation:glitch2 4s infinite; clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%); }
+        @keyframes glitch1 { 0%,94%,100%{transform:translateX(0)} 95%{transform:translateX(-3px)} 97%{transform:translateX(3px)} 99%{transform:translateX(-2px)} }
+        @keyframes glitch2 { 0%,94%,100%{transform:translateX(0)} 95%{transform:translateX(3px)} 97%{transform:translateX(-3px)} 99%{transform:translateX(2px)} }
+        .hero-firstname { font-family:'Share Tech Mono',monospace; font-size:clamp(1.2rem,2.5vw,2.2rem); color:var(--cyan); letter-spacing:6px; text-transform:uppercase; margin-bottom:2.5rem; }
+        .hero-desc { font-size:1rem; line-height:1.9; color:#9ABBC8; max-width:440px; margin-bottom:3rem; font-weight:300; text-shadow:0 0 12px rgba(0,0,0,1); }
+        .hero-actions { display:flex; gap:1.2rem; flex-wrap:wrap; }
+        .btn-primary { display:inline-flex; align-items:center; gap:0.7rem; padding:0.9rem 2rem; background:var(--cyan); color:var(--black); text-decoration:none; font-family:'Share Tech Mono',monospace; font-size:0.8rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); transition:all 0.3s; border:none; cursor:pointer; }
+        .btn-primary:hover { background:var(--green); transform:translateY(-3px); box-shadow:0 0 30px rgba(0,240,255,0.4); }
+        .btn-outline { display:inline-flex; align-items:center; gap:0.7rem; padding:0.9rem 2rem; border:1px solid var(--border); color:var(--text); text-decoration:none; font-family:'Share Tech Mono',monospace; font-size:0.8rem; letter-spacing:2px; text-transform:uppercase; clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); transition:all 0.3s; }
+        .btn-outline:hover { border-color:var(--cyan); color:var(--cyan); }
+        .btn-cv { display:inline-flex; align-items:center; gap:0.7rem; padding:0.9rem 2rem; background:rgba(0,240,255,0.08); border:1px solid var(--cyan); color:var(--cyan); text-decoration:none; font-family:'Share Tech Mono',monospace; font-size:0.8rem; letter-spacing:2px; text-transform:uppercase; clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); transition:all 0.3s; }
+        .btn-cv:hover { background:var(--cyan); color:var(--black); transform:translateY(-3px); box-shadow:0 0 25px rgba(0,240,255,0.35); }
+        .hero-right { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; }
+        .hero-right::before { display:none; }
+        .hero-right::after  { display:none; }
 
-        .hero-left {
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 12rem 5rem 6rem;
-            position: relative;
-            z-index: 2;
+        .hero-photo-wrap {
+            position:relative;
+            width:380px; height:380px;
         }
+        /* Anneau rotatif extérieur */
+        .hero-photo-wrap::before {
+            content:'';
+            position:absolute; inset:-10px;
+            border-radius:50%;
+            border:2px solid transparent;
+            border-top-color:var(--cyan);
+            border-right-color:var(--cyan);
+            animation:spinRing 4s linear infinite;
+        }
+        /* Anneau rotatif intérieur (sens inverse) */
+        .hero-photo-wrap::after {
+            content:'';
+            position:absolute; inset:-22px;
+            border-radius:50%;
+            border:1px solid transparent;
+            border-bottom-color:var(--green);
+            border-left-color:var(--green);
+            animation:spinRing 6s linear infinite reverse;
+            opacity:0.6;
+        }
+        @keyframes spinRing { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
 
-        .hero-eyebrow {
-            font-size: 0.72rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
+        .hero-photo-glow {
+            position:absolute; inset:-30px;
+            border-radius:50%;
+            background:radial-gradient(circle, rgba(0,240,255,0.12) 0%, transparent 70%);
+            animation:glowPulse 3s ease infinite;
         }
-        .hero-eyebrow::before {
-            content: '';
-            width: 40px; height: 1px;
-            background: var(--gold);
-        }
-
-        .hero-name {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(5rem, 9vw, 9rem);
-            line-height: 0.9;
-            letter-spacing: -1px;
-            background: linear-gradient(165deg, #F5E6B8 0%, #C9A84C 40%, #A07830 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.5rem;
-        }
-
-        .hero-firstname {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(2.5rem, 4.5vw, 4.5rem);
-            font-weight: 300;
-            font-style: italic;
-            color: var(--text);
-            letter-spacing: 2px;
-            margin-bottom: 2.5rem;
-        }
-
-        .hero-desc {
-            font-size: 1rem;
-            line-height: 1.9;
-            color: var(--muted);
-            max-width: 420px;
-            margin-bottom: 3rem;
-            font-weight: 300;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 1.2rem;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.9rem 2.2rem;
-            background: var(--gold);
-            color: var(--black);
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            border-radius: 2px;
-            transition: all 0.3s;
-        }
-        .btn-primary:hover {
-            background: var(--gold-light);
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(201,168,76,0.35);
-        }
-
-        .btn-outline {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.9rem 2.2rem;
-            border: 1px solid var(--border);
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 500;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            border-radius: 2px;
-            transition: all 0.3s;
-        }
-        .btn-outline:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-            transform: translateY(-3px);
-        }
-
-        .hero-right {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-right::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to right, var(--black) 0%, transparent 40%);
-            z-index: 1;
-        }
-
-        .hero-image-bg {
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(ellipse at 60% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
-                linear-gradient(180deg, transparent 50%, var(--black) 100%);
-            z-index: 1;
-        }
+        @keyframes glowPulse { 0%,100%{opacity:0.6} 50%{opacity:1} }
 
         .hero-photo {
-            position: absolute;
-            bottom: 0; right: 0;
-            width: 85%;
-            height: 90%;
-            object-fit: cover;
-            object-position: center top;
-            filter: grayscale(30%) contrast(1.1);
-            mask-image: linear-gradient(to left, black 60%, transparent 100%),
-                         linear-gradient(to top, transparent 0%, black 20%);
-            -webkit-mask-image: linear-gradient(to left, black 60%, transparent 100%),
-                                  linear-gradient(to top, transparent 0%, black 20%);
-            mask-composite: intersect;
-            -webkit-mask-composite: source-in;
+            position:relative;
+            width:100%; height:100%;
+            object-fit:cover; object-position:center top;
+            border-radius:50%;
+            border:3px solid rgba(0,240,255,0.3);
+            box-shadow: 0 0 40px rgba(0,240,255,0.2), inset 0 0 20px rgba(0,0,0,0.4);
+            filter:brightness(0.9) contrast(1.1);
+            z-index:1;
         }
+        .hero-photo-tint { display:none; }
+        .scroll-hint { position:absolute; bottom:2.5rem; left:5rem; display:flex; align-items:center; gap:1rem; font-family:'Share Tech Mono',monospace; font-size:0.7rem; letter-spacing:3px; color:var(--muted); z-index:3; }
+        .scroll-hint-line { width:1px; height:50px; background:linear-gradient(to bottom,var(--cyan),transparent); animation:scrollPulse 2s ease infinite; }
+        @keyframes scrollPulse { 0%,100%{opacity:.3} 50%{opacity:1} }
 
-        /* Decorative elements */
-        .hero-decor-number {
-            position: absolute;
-            right: 4rem;
-            top: 50%;
-            transform: translateY(-50%);
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 18rem;
-            color: rgba(201,168,76,0.04);
-            line-height: 1;
-            z-index: 0;
-            user-select: none;
-        }
+        /* ── STATS ── */
+        .stats-bar { background:rgba(8,14,26,0.75); backdrop-filter:blur(4px); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:0 5rem; display:grid; grid-template-columns:repeat(4,1fr); }
+        .stat-item { padding:2.2rem 1rem; text-align:center; border-right:1px solid var(--border); transition:background 0.3s; }
+        .stat-item:last-child { border-right:none; }
+        .stat-item:hover { background:rgba(0,240,255,0.03); }
+        .stat-num { font-family:'Share Tech Mono',monospace; font-size:2.5rem; color:var(--cyan); line-height:1; margin-bottom:0.4rem; text-shadow:0 0 20px rgba(0,240,255,0.4); }
+        .stat-lbl { font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; color:#8AABB8; text-shadow:0 0 8px rgba(0,0,0,0.9); }
 
-        .scroll-indicator {
-            position: absolute;
-            bottom: 2.5rem;
-            left: 5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            font-size: 0.72rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--muted);
-            z-index: 3;
-        }
-        .scroll-line {
-            width: 1px;
-            height: 60px;
-            background: linear-gradient(to bottom, var(--gold), transparent);
-            animation: scrollPulse 2s ease infinite;
-        }
-        @keyframes scrollPulse {
-            0%, 100% { opacity: 0.4; transform: scaleY(1); }
-            50% { opacity: 1; transform: scaleY(1.1); }
-        }
-
-        /* ── STATS BAR ── */
-        .stats-bar {
-            background: var(--surface);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            padding: 2.5rem 5rem;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
-        }
-        .stat-item {
-            text-align: center;
-            padding: 1rem;
-            border-right: 1px solid var(--border);
-        }
-        .stat-item:last-child { border-right: none; }
-        .stat-number {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 3rem;
-            color: var(--gold);
-            line-height: 1;
-            margin-bottom: 0.4rem;
-        }
-        .stat-label {
-            font-size: 0.72rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-
-        /* ── SECTION BASE ── */
-        .section {
-            padding: 7rem 5rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            margin-bottom: 4.5rem;
-        }
-
-        .section-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.8rem;
-            font-size: 0.72rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 1.2rem;
-        }
-        .section-tag::before {
-            content: '';
-            width: 25px; height: 1px;
-            background: var(--gold);
-        }
-
-        .section-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(2.8rem, 5vw, 4.5rem);
-            font-weight: 300;
-            line-height: 1.1;
-            color: var(--text);
-            letter-spacing: -0.5px;
-        }
-        .section-title em {
-            font-style: italic;
-            color: var(--gold);
-        }
+        /* ── SECTIONS ── */
+        .section { padding:7rem 5rem; max-width:1400px; margin:0 auto; }
+        .section-tag { font-family:'Share Tech Mono',monospace; font-size:0.72rem; letter-spacing:4px; text-transform:uppercase; color:var(--cyan); margin-bottom:1rem; display:flex; align-items:center; gap:1rem; }
+        .section-tag::before { content:'//'; color:var(--green); }
+        .section-title { font-family:'Syne',sans-serif; font-size:clamp(2.5rem,4.5vw,4rem); font-weight:800; line-height:1.05; color:#fff; margin-bottom:4rem; letter-spacing:-1px; }
+        .section-title span { color:var(--cyan); }
 
         /* ── ABOUT ── */
-        #apropos { background: var(--surface); }
-        #apropos .section { max-width: 1400px; }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 6rem;
-            align-items: start;
-        }
-
-        .about-text p {
-            font-size: 1.05rem;
-            line-height: 2;
-            color: var(--muted);
-            margin-bottom: 1.8rem;
-            font-weight: 300;
-        }
-        .about-text p strong {
-            color: var(--text);
-            font-weight: 500;
-        }
-
-        .about-quote {
-            margin: 2.5rem 0;
-            padding: 2rem 2.5rem;
-            border-left: 3px solid var(--gold);
-            background: rgba(201,168,76,0.04);
-        }
-        .about-quote p {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.4rem;
-            font-style: italic;
-            font-weight: 300;
-            color: var(--text);
-            line-height: 1.6;
-            margin: 0 !important;
-        }
-
-        .about-details {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
-
-        .detail-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            padding: 1.4rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-        .detail-row:first-child { border-top: 1px solid var(--border); }
-        .detail-label {
-            font-size: 0.72rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-        .detail-value {
-            font-size: 0.95rem;
-            color: var(--text);
-            font-weight: 400;
-            text-align: right;
-        }
-
-        .languages-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 2rem;
-        }
-        .lang-badge {
-            padding: 0.4rem 1rem;
-            border: 1px solid var(--border);
-            font-size: 0.75rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--muted);
-            border-radius: 2px;
-            transition: all 0.3s;
-        }
-        .lang-badge:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-        }
+        .about-grid { display:grid; grid-template-columns:1.3fr 1fr; gap:5rem; align-items:start; }
+        .about-text p { font-size:1rem; line-height:2; color:#A8C8D8; margin-bottom:1.8rem; text-shadow:0 0 10px rgba(0,0,0,0.95); }
+        .about-text p strong { color:#fff; font-weight:600; }
+        .terminal-box { background:rgba(2,5,10,0.82); border:1px solid var(--border); border-radius:4px; overflow:hidden; margin:2.5rem 0; backdrop-filter:blur(6px); }
+        .terminal-bar { background:rgba(15,24,40,0.9); padding:0.7rem 1rem; display:flex; align-items:center; gap:0.5rem; border-bottom:1px solid var(--border); }
+        .dot { width:10px; height:10px; border-radius:50%; }
+        .dot-r{background:#FF5F57} .dot-y{background:#FEBC2E} .dot-g{background:#28C840}
+        .terminal-body { padding:1.5rem; font-family:'Share Tech Mono',monospace; font-size:0.85rem; line-height:2; }
+        .t-line { display:flex; gap:0.8rem; color:var(--muted); }
+        .t-prompt{color:var(--green)} .t-cmd{color:var(--cyan)} .t-val{color:var(--text)} .t-comment{color:rgba(138,171,184,0.6)}
+        .langs-row { display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:2rem; }
+        .lang-chip { padding:0.4rem 1rem; border:1px solid var(--border); font-family:'Share Tech Mono',monospace; font-size:0.75rem; color:var(--muted); clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%); transition:all 0.3s; }
+        .lang-chip:hover { border-color:var(--cyan); color:var(--cyan); }
+        .info-table { width:100%; border-collapse:collapse; }
+        .info-table tr { border-bottom:1px solid var(--border2); }
+        .info-table tr:first-child { border-top:1px solid var(--border2); }
+        .info-table td { padding:1.2rem 0; font-size:0.88rem; vertical-align:top; }
+        .info-table td:first-child { font-family:'Share Tech Mono',monospace; font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); width:45%; }
+        .info-table td:last-child { color:var(--text); }
+        .status-dot { display:inline-flex; align-items:center; gap:0.5rem; color:var(--green); }
+        .status-dot::before { content:''; width:8px; height:8px; background:var(--green); border-radius:50%; box-shadow:0 0 8px var(--green); animation:pulse 1.8s ease infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
 
         /* ── SKILLS ── */
-        #competences { background: var(--dark); }
+        .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+        .skill-block { background:rgba(2,5,10,0.82); padding:2.5rem; position:relative; overflow:hidden; transition:background 0.4s; backdrop-filter:blur(8px); }
+        .skill-block::before { content:''; position:absolute; top:0; left:0; width:3px; height:0; background:linear-gradient(to bottom,var(--cyan),var(--purple)); transition:height 0.5s ease; }
+        .skill-block:hover { background:rgba(4,10,20,0.90); }
+        .skill-block:hover::before { height:100%; }
+        .skill-num { font-family:'Share Tech Mono',monospace; font-size:0.7rem; color:var(--muted); letter-spacing:2px; margin-bottom:1rem; }
+        .skill-block h3 { font-family:'Syne',sans-serif; font-size:1.15rem; font-weight:700; color:#fff; margin-bottom:1.5rem; }
+        .skill-block ul { list-style:none; }
+        .skill-block li { font-family:'Share Tech Mono',monospace; font-size:0.85rem; color:#A8C8D8; padding:0.5rem 0; border-bottom:1px solid rgba(0,240,255,0.07); display:flex; align-items:center; gap:0.7rem; transition:color 0.3s; text-shadow:0 0 8px rgba(0,0,0,0.9); }
+        .skill-block li:last-child { border-bottom:none; }
+        .skill-block li::before { content:'▸'; color:var(--cyan); font-size:0.6rem; opacity:0.7; }
+        .skill-block:hover li { color:#fff; }
 
-        .skills-layout {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5px;
-            background: var(--border);
-            border: 1px solid var(--border);
-        }
+        /* ── SKILL BARS ── */
+        .skill-bars-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem 4rem; }
+        .bar-item { margin-bottom:1.5rem; }
+        .bar-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem; }
+        .bar-name { font-family:'Share Tech Mono',monospace; font-size:0.82rem; color:#A8C8D8; letter-spacing:1px; text-shadow:0 0 8px rgba(0,0,0,0.9); }
+        .bar-pct { font-family:'Share Tech Mono',monospace; font-size:0.78rem; color:var(--cyan); text-shadow:0 0 10px rgba(0,240,255,0.5); }
+        .bar-track { height:4px; background:rgba(0,240,255,0.08); border:1px solid rgba(0,240,255,0.1); position:relative; overflow:hidden; }
+        .bar-fill { height:100%; width:0; position:relative; background:linear-gradient(90deg,var(--green),var(--cyan)); box-shadow:0 0 10px var(--cyan); transition:width 1.5s cubic-bezier(0.25,1,0.5,1); }
+        .bar-fill::after { content:''; position:absolute; right:0; top:0; bottom:0; width:4px; background:#fff; box-shadow:0 0 8px var(--cyan); }
 
-        .skill-block {
-            background: var(--surface);
-            padding: 2.8rem;
-            position: relative;
-            overflow: hidden;
-            transition: background 0.4s;
-        }
-        .skill-block::before {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0;
-            width: 0; height: 2px;
-            background: var(--gold);
-            transition: width 0.5s ease;
-        }
-        .skill-block:hover { background: var(--surface2); }
-        .skill-block:hover::before { width: 100%; }
-
-        .skill-icon {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            display: block;
-        }
-        .skill-block h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: var(--text);
-            margin-bottom: 1.5rem;
-            letter-spacing: 0.5px;
-        }
-        .skill-block ul {
-            list-style: none;
-        }
-        .skill-block li {
-            font-size: 0.88rem;
-            color: var(--muted);
-            padding: 0.5rem 0;
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-            display: flex;
-            align-items: center;
-            gap: 0.7rem;
-            transition: color 0.3s;
-        }
-        .skill-block li:last-child { border-bottom: none; }
-        .skill-block li::before {
-            content: '';
-            width: 4px; height: 4px;
-            background: var(--gold);
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-        .skill-block:hover li { color: var(--text); }
+        /* ── TIMELINE ── */
+        .timeline { position:relative; padding-left:3rem; }
+        .timeline::before { content:''; position:absolute; left:0; top:0; bottom:0; width:1px; background:linear-gradient(to bottom,var(--cyan),var(--purple),transparent); }
+        .tl-item { position:relative; margin-bottom:3rem; }
+        .tl-item:last-child { margin-bottom:0; }
+        .tl-dot { position:absolute; left:-3.4rem; top:0.3rem; width:14px; height:14px; border:2px solid var(--cyan); background:var(--black); border-radius:0; transform:rotate(45deg); box-shadow:0 0 12px var(--cyan); }
+        .tl-date { font-family:'Share Tech Mono',monospace; font-size:0.7rem; color:var(--cyan); letter-spacing:3px; text-transform:uppercase; margin-bottom:0.5rem; }
+        .tl-box { background:rgba(2,5,10,0.82); border:1px solid var(--border); padding:1.8rem 2rem; backdrop-filter:blur(8px); transition:border-color 0.3s,transform 0.3s; }
+        .tl-box:hover { border-color:rgba(0,240,255,0.35); transform:translateX(6px); }
+        .tl-title { font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:700; color:#fff; margin-bottom:0.5rem; }
+        .tl-place { font-family:'Share Tech Mono',monospace; font-size:0.78rem; color:var(--green); letter-spacing:1px; margin-bottom:0.8rem; }
+        .tl-desc { font-size:0.88rem; line-height:1.8; color:#A8C8D8; text-shadow:0 0 8px rgba(0,0,0,0.9); margin-bottom:0.5rem; }
 
         /* ── PROJECTS ── */
-        #projets { background: var(--surface); }
-
-        .projects-layout {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-        }
-
-        .project-card {
-            background: var(--dark);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            overflow: hidden;
-            transition: all 0.4s ease;
-            position: relative;
-        }
-        .project-card:hover {
-            border-color: rgba(201,168,76,0.4);
-            transform: translateY(-8px);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 40px rgba(201,168,76,0.08);
-        }
-
-        .project-number {
-            position: absolute;
-            top: 1.5rem; right: 1.8rem;
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 4rem;
-            color: rgba(201,168,76,0.07);
-            line-height: 1;
-            user-select: none;
-        }
-
-        .project-top {
-            padding: 2.5rem 2.5rem 1.5rem;
-            border-bottom: 1px solid var(--border);
-        }
-        .project-category {
-            font-size: 0.68rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 0.8rem;
-        }
-        .project-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--text);
-            line-height: 1.3;
-        }
-        .project-body {
-            padding: 1.8rem 2.5rem 2.5rem;
-        }
-        .project-desc {
-            font-size: 0.9rem;
-            line-height: 1.8;
-            color: var(--muted);
-            margin-bottom: 1.5rem;
-        }
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.8rem;
-        }
-        .project-tag {
-            font-size: 0.7rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 0.3rem 0.8rem;
-            background: rgba(201,168,76,0.08);
-            color: var(--gold);
-            border: 1px solid rgba(201,168,76,0.2);
-            border-radius: 2px;
-        }
-        .project-features {
-            list-style: none;
-        }
-        .project-features li {
-            font-size: 0.85rem;
-            color: var(--muted);
-            padding: 0.35rem 0;
-            display: flex;
-            align-items: center;
-            gap: 0.7rem;
-        }
-        .project-features li::before {
-            content: '✓';
-            color: var(--gold);
-            font-size: 0.75rem;
-        }
+        .projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+        .project-card { background:rgba(2,5,10,0.82); border:1px solid var(--border); position:relative; overflow:hidden; transition:border-color 0.4s,transform 0.4s; backdrop-filter:blur(8px); }
+        .project-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--cyan),var(--purple)); transform:scaleX(0); transform-origin:left; transition:transform 0.5s ease; }
+        .project-card:hover { border-color:rgba(0,240,255,0.3); transform:translateY(-6px); box-shadow:0 20px 60px rgba(0,0,0,0.6),0 0 40px rgba(0,240,255,0.06); }
+        .project-card:hover::before { transform:scaleX(1); }
+        .project-header { padding:1.5rem 2rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+        .project-num { font-family:'Share Tech Mono',monospace; font-size:0.7rem; color:var(--cyan); letter-spacing:2px; }
+        .project-status { font-family:'Share Tech Mono',monospace; font-size:0.65rem; color:var(--green); letter-spacing:1px; display:flex; align-items:center; gap:0.4rem; }
+        .project-status::before { content:''; width:6px; height:6px; background:var(--green); border-radius:50%; box-shadow:0 0 6px var(--green); }
+        .project-body { padding:1.5rem 2rem 2rem; }
+        .project-cat { font-family:'Share Tech Mono',monospace; font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; color:var(--cyan); margin-bottom:0.7rem; }
+        .project-title { font-family:'Syne',sans-serif; font-size:1.3rem; font-weight:700; color:#fff; margin-bottom:1rem; line-height:1.2; }
+        .project-desc { font-size:0.88rem; line-height:1.8; color:#A8C8D8; margin-bottom:1.2rem; text-shadow:0 0 8px rgba(0,0,0,0.9); }
+        .project-tags { display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.2rem; }
+        .tag { font-family:'Share Tech Mono',monospace; font-size:0.68rem; padding:0.3rem 0.7rem; background:rgba(0,240,255,0.06); border:1px solid rgba(0,240,255,0.2); color:var(--cyan); }
+        .project-features { list-style:none; margin-bottom:1.5rem; }
+        .project-features li { font-family:'Share Tech Mono',monospace; font-size:0.82rem; color:#A8C8D8; padding:0.3rem 0; display:flex; align-items:center; gap:0.6rem; text-shadow:0 0 8px rgba(0,0,0,0.9); }
+        .project-features li::before { content:'✓'; color:var(--green); font-size:0.7rem; }
+        .project-link { display:inline-flex; align-items:center; gap:0.5rem; font-family:'Share Tech Mono',monospace; font-size:0.75rem; color:var(--cyan); text-decoration:none; letter-spacing:1px; border-bottom:1px solid rgba(0,240,255,0.3); padding-bottom:2px; transition:all 0.3s; }
+        .project-link:hover { color:var(--green); border-color:var(--green); }
+        .project-link-disabled { display:inline-flex; align-items:center; gap:0.5rem; font-family:'Share Tech Mono',monospace; font-size:0.75rem; color:var(--muted); letter-spacing:1px; border-bottom:1px solid rgba(138,171,184,0.2); padding-bottom:2px; cursor:default; }
 
         /* ── CONTACT ── */
-        #contact { background: var(--dark); }
-
-        .contact-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.4fr;
-            gap: 5rem;
-            align-items: start;
-        }
-
-        .contact-left h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.5rem;
-            font-weight: 300;
-            color: var(--text);
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-        .contact-left h3 em { font-style: italic; color: var(--gold); }
-
-        .contact-left p {
-            font-size: 0.95rem;
-            line-height: 1.9;
-            color: var(--muted);
-            margin-bottom: 2.5rem;
-        }
-
-        .contact-links {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
-        .contact-link-row {
-            display: flex;
-            align-items: center;
-            gap: 1.2rem;
-            padding: 1.3rem 0;
-            border-bottom: 1px solid var(--border);
-            text-decoration: none;
-            transition: all 0.3s;
-            color: var(--text);
-        }
-        .contact-link-row:first-child { border-top: 1px solid var(--border); }
-        .contact-link-row:hover { padding-left: 0.5rem; color: var(--gold); }
-        .contact-link-icon {
-            width: 36px; height: 36px;
-            border: 1px solid var(--border);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-        }
-        .contact-link-row:hover .contact-link-icon {
-            border-color: var(--gold);
-            background: rgba(201,168,76,0.1);
-        }
-        .contact-link-text {
-            font-size: 0.92rem;
-            font-weight: 400;
-        }
-        .contact-link-label {
-            font-size: 0.68rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-
-        .whatsapp-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.8rem;
-            padding: 1rem 2rem;
-            margin-top: 2rem;
-            background: rgba(37,211,102,0.1);
-            border: 1px solid rgba(37,211,102,0.3);
-            color: #25D366;
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            border-radius: 2px;
-            transition: all 0.3s;
-        }
-        .whatsapp-cta:hover {
-            background: rgba(37,211,102,0.2);
-            transform: translateY(-3px);
-        }
-
-        /* Form */
-        .contact-form {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 3rem;
-            border-radius: 4px;
-        }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.2rem;
-        }
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        .form-group label {
-            display: block;
-            font-size: 0.7rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 0.7rem;
-        }
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 0.9rem 1.2rem;
-            background: var(--dark);
-            border: 1px solid var(--border);
-            border-radius: 2px;
-            color: var(--text);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.92rem;
-            transition: border-color 0.3s, box-shadow 0.3s;
-            outline: none;
-        }
-        .form-group input:focus,
-        .form-group textarea:focus {
-            border-color: var(--gold);
-            box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
-        }
-        .form-group textarea {
-            min-height: 140px;
-            resize: vertical;
-        }
-        .form-group input::placeholder,
-        .form-group textarea::placeholder {
-            color: rgba(138,128,112,0.5);
-            font-size: 0.88rem;
-        }
-        .submit-btn {
-            width: 100%;
-            padding: 1.1rem;
-            background: var(--gold);
-            color: var(--black);
-            border: none;
-            border-radius: 2px;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .submit-btn:hover {
-            background: var(--gold-light);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(201,168,76,0.3);
-        }
+        .contact-layout { display:grid; grid-template-columns:1fr 1.5fr; gap:5rem; align-items:start; }
+        .contact-left h3 { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:#fff; margin-bottom:1rem; line-height:1.2; }
+        .contact-left h3 span { color:var(--cyan); }
+        .contact-left p { font-size:0.92rem; line-height:1.9; color:#A8C8D8; margin-bottom:2.5rem; text-shadow:0 0 8px rgba(0,0,0,0.9); }
+        .contact-links { display:flex; flex-direction:column; }
+        .contact-row { display:flex; align-items:center; gap:1.2rem; padding:1.3rem 0; border-bottom:1px solid var(--border2); text-decoration:none; color:var(--text); transition:all 0.3s; }
+        .contact-row:first-child { border-top:1px solid var(--border2); }
+        .contact-row:hover { color:var(--cyan); padding-left:0.5rem; }
+        .contact-icon { width:38px; height:38px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:0.9rem; flex-shrink:0; clip-path:polygon(5px 0%,100% 0%,calc(100% - 5px) 100%,0% 100%); transition:all 0.3s; }
+        .contact-row:hover .contact-icon { border-color:var(--cyan); background:rgba(0,240,255,0.08); }
+        .contact-info-text { display:flex; flex-direction:column; gap:0.15rem; }
+        .contact-lbl { font-family:'Share Tech Mono',monospace; font-size:0.65rem; letter-spacing:2px; color:var(--muted); }
+        .contact-val { font-size:0.9rem; }
+        .wa-btn { display:inline-flex; align-items:center; gap:0.8rem; margin-top:2rem; padding:0.9rem 1.8rem; background:rgba(37,211,102,0.08); border:1px solid rgba(37,211,102,0.25); color:#25D366; text-decoration:none; font-family:'Share Tech Mono',monospace; font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); transition:all 0.3s; }
+        .wa-btn:hover { background:rgba(37,211,102,0.18); transform:translateY(-3px); }
+        .contact-form { background:rgba(2,5,10,0.82); border:1px solid var(--border); padding:3rem; backdrop-filter:blur(8px); }
+        .form-top-bar { display:flex; align-items:center; gap:0.5rem; margin-bottom:2.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border); }
+        .form-dot { width:8px; height:8px; border-radius:50%; }
+        .form-dot-r{background:#FF5F57} .form-dot-y{background:#FEBC2E} .form-dot-g{background:#28C840}
+        .form-title { font-family:'Share Tech Mono',monospace; font-size:0.78rem; color:var(--muted); letter-spacing:2px; margin-left:auto; }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+        .form-group { margin-bottom:1.5rem; }
+        .form-group label { display:block; font-family:'Share Tech Mono',monospace; font-size:0.68rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:0.6rem; }
+        .form-group input,.form-group textarea { width:100%; padding:0.9rem 1rem; background:rgba(2,4,8,0.60); border:1px solid var(--border); color:var(--text); font-family:'Space Grotesk',sans-serif; font-size:0.9rem; outline:none; transition:border-color 0.3s,box-shadow 0.3s; backdrop-filter:blur(4px); }
+        .form-group input:focus,.form-group textarea:focus { border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,240,255,0.06); }
+        .form-group input::placeholder,.form-group textarea::placeholder { color:rgba(74,96,112,0.5); font-size:0.85rem; }
+        .form-group textarea { min-height:140px; resize:vertical; }
+        .submit-btn { width:100%; padding:1.1rem; background:var(--cyan); color:var(--black); border:none; font-family:'Share Tech Mono',monospace; font-size:0.85rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; cursor:pointer; clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); transition:all 0.3s; }
+        .submit-btn:hover { background:var(--green); box-shadow:0 0 30px rgba(0,240,255,0.3); transform:translateY(-2px); }
 
         /* ── FOOTER ── */
-        footer {
-            background: var(--black);
-            border-top: 1px solid var(--border);
-            padding: 3rem 5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .footer-logo {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.3rem;
-            letter-spacing: 3px;
-            color: var(--gold);
-        }
-        .footer-copy {
-            font-size: 0.78rem;
-            letter-spacing: 1px;
-            color: var(--muted);
-        }
-        .footer-copy span { color: var(--gold); }
-        .footer-links {
-            display: flex;
-            gap: 2rem;
-        }
-        .footer-links a {
-            font-size: 0.75rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--muted);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        .footer-links a:hover { color: var(--gold); }
+        footer { background:rgba(4,8,14,0.85); backdrop-filter:blur(4px); border-top:1px solid var(--border); padding:2.5rem 5rem; display:flex; align-items:center; justify-content:space-between; }
+        .footer-logo { font-family:'Share Tech Mono',monospace; font-size:0.9rem; letter-spacing:3px; color:var(--cyan); display:flex; align-items:center; gap:0.5rem; }
+        .footer-logo::before { content:'> '; color:var(--green); }
+        .footer-copy { font-family:'Share Tech Mono',monospace; font-size:0.75rem; letter-spacing:1px; color:var(--muted); }
+        .footer-copy span { color:var(--cyan); }
+        .footer-socials { display:flex; gap:1rem; align-items:center; }
+        .footer-social-btn { display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid var(--border); color:var(--muted); clip-path:polygon(5px 0%,100% 0%,calc(100% - 5px) 100%,0% 100%); transition:all 0.3s; text-decoration:none; }
+        .footer-social-btn:hover { border-color:var(--cyan); color:var(--cyan); background:rgba(0,240,255,0.08); }
+
+        /* ── BACK TO TOP ── */
+        #back-top { position:fixed; bottom:2.5rem; right:2.5rem; z-index:400; width:46px; height:46px; background:rgba(0,240,255,0.08); border:1px solid var(--cyan); color:var(--cyan); display:flex; align-items:center; justify-content:center; font-size:1.1rem; cursor:pointer; text-decoration:none; clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%); transition:all 0.3s; opacity:0; pointer-events:none; box-shadow:0 0 15px rgba(0,240,255,0.1); }
+        #back-top.visible { opacity:1; pointer-events:all; }
+        #back-top:hover { background:var(--cyan); color:var(--black); box-shadow:0 0 25px rgba(0,240,255,0.4); transform:translateY(-3px); }
 
         /* ── DIVIDER ── */
-        .gold-divider {
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(to right, transparent, var(--gold), transparent);
-            opacity: 0.3;
-        }
+        .cyber-divider { width:100%; height:1px; background:linear-gradient(to right,transparent,var(--cyan),var(--purple),transparent); opacity:0.2; }
 
-        /* ── ANIMATIONS ── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-        .reveal-delay-4 { transition-delay: 0.4s; }
+        /* ── REVEAL ── */
+        .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s ease,transform 0.7s ease; }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        .reveal-d1{transition-delay:0.1s} .reveal-d2{transition-delay:0.2s} .reveal-d3{transition-delay:0.3s}
 
         /* ── RESPONSIVE ── */
         @media (max-width: 1100px) {
-            nav { padding: 1.2rem 2.5rem; }
-            nav.scrolled { padding: 0.9rem 2.5rem; }
-            .section { padding: 5rem 2.5rem; }
-            .hero-left { padding: 10rem 3rem 5rem; }
-            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-            .skills-layout { grid-template-columns: 1fr 1fr; }
-            .projects-layout { grid-template-columns: 1fr; }
-            .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
-            .stats-bar { padding: 2rem 2.5rem; grid-template-columns: repeat(2,1fr); gap: 0; }
-            footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 2rem; }
+            nav,nav.scrolled { padding:1rem 2rem; }
+            .section { padding:5rem 2rem; }
+            .hero-left { padding:9rem 2.5rem 4rem; }
+            .about-grid,.contact-layout { grid-template-columns:1fr; gap:3rem; }
+            .skills-grid { grid-template-columns:1fr 1fr; }
+            .projects-grid { grid-template-columns:1fr; }
+            .skill-bars-grid { grid-template-columns:1fr; }
+            .stats-bar { padding:0 2rem; grid-template-columns:repeat(2,1fr); }
+            footer { flex-direction:column; gap:1rem; text-align:center; padding:2rem; }
         }
-
         @media (max-width: 768px) {
-            #accueil { grid-template-columns: 1fr; }
-            .hero-right { display: none; }
-            .hero-left { padding: 8rem 2rem 4rem; }
-            .nav-links { display: none; }
-            .skills-layout { grid-template-columns: 1fr; }
-            .form-row { grid-template-columns: 1fr; }
-            .section { padding: 4rem 1.5rem; }
-            .stats-bar { padding: 1.5rem; }
+            #accueil { grid-template-columns:1fr; }
+            .hero-right { display:none; }
+            .hero-left { padding:8rem 1.5rem 4rem; }
+            .nav-links { display:none; }
+            .skills-grid { grid-template-columns:1fr; }
+            .form-row { grid-template-columns:1fr; }
+            .section { padding:4rem 1.5rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Custom Cursor -->
-    <div class="cursor" id="cursor"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
+<!-- ══ LOADER ══ -->
+<div id="loader">
+    <canvas id="loader-matrix"></canvas>
+    <div class="loader-content">
+        <div class="loader-logo">ALIMI<span>.</span>SYS</div>
+        <div class="loader-sub" id="loader-sub">Initialisation du portfolio...</div>
+        <div class="loader-pct" id="loader-pct">0%</div>
+        <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+        <div class="loader-msg" id="loader-msg">Chargement des modules...</div>
+    </div>
+</div>
 
-    <!-- Navigation -->
-    <nav id="navbar">
-        <a href="#accueil" class="nav-logo">A·M</a>
-        <ul class="nav-links">
-            <li><a href="#apropos">À Propos</a></li>
-            <li><a href="#competences">Compétences</a></li>
-            <li><a href="#projets">Projets</a></li>
-            <li><a href="#contact" class="nav-cta">Contact</a></li>
-        </ul>
-    </nav>
+<!-- ══ MATRIX ══ -->
+<canvas id="matrix-canvas"></canvas>
 
-    <!-- ── HERO ── -->
-    <section id="accueil">
-        <div class="hero-left">
-            <p class="hero-eyebrow">Développeur Web · Génie Télécom</p>
-            <h1 class="hero-name">ALIMI</h1>
-            <p class="hero-firstname">Mistourath</p>
-            <p class="hero-desc">
-                Passionné par les nouvelles technologies, je crée des solutions numériques innovantes qui allient performance technique et esthétique moderne. Basé au Bénin, orienté vers l'Afrique et le monde.
-            </p>
-            <div class="hero-actions">
-                <a href="https://wa.me/22947814052" class="btn-primary" target="_blank">
-                    💬 Me Contacter
-                </a>
-                <a href="#projets" class="btn-outline">
-                    → Voir mes projets
-                </a>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ══ BACK TO TOP ══ -->
+<a href="#accueil" id="back-top" title="Retour en haut">↑</a>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+    <a href="#accueil" class="nav-logo">ALIMI_SYS</a>
+    <ul class="nav-links">
+        <li><a href="#apropos" id="nav-apropos">À_Propos</a></li>
+        <li><a href="#parcours" id="nav-parcours">Parcours</a></li>
+        <li><a href="#competences" id="nav-competences">Skills</a></li>
+        <li><a href="#projets" id="nav-projets">Projets</a></li>
+        <li><a href="#contact" class="nav-cta-link" id="nav-contact">Contact</a></li>
+        <li><a href="https://github.com/mistouralimi/alimi" target="_blank" class="nav-social" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/mistoura-akimey-04a710331" target="_blank" class="nav-social" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+        <li>
+            <div class="lang-switcher" id="langSwitcher">
+                <button class="lang-current" id="lang-current" onclick="toggleLangDropdown()">FR</button>
+                <div class="lang-dropdown">
+                    <button class="lang-option active" id="btn-fr" onclick="setLang('fr')">🇫🇷 Français</button>
+                    <button class="lang-option" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
+                </div>
             </div>
-        </div>
-        <div class="hero-right">
-            <div class="hero-image-bg"></div>
-            <img src="image_professionel_de_mistourath.jpg" alt="ALIMI Mistourath" class="hero-photo">
-        </div>
-        <span class="hero-decor-number" aria-hidden="true">AM</span>
-        <div class="scroll-indicator">
-            <div class="scroll-line"></div>
-            <span>Scroll</span>
-        </div>
-    </section>
+        </li>
+    </ul>
+</nav>
 
-    <!-- Stats Bar -->
-    <div class="stats-bar">
-        <div class="stat-item reveal">
-            <div class="stat-number">3+</div>
-            <div class="stat-label">Projets Web réalisés</div>
-        </div>
-        <div class="stat-item reveal reveal-delay-1">
-            <div class="stat-number">4</div>
-            <div class="stat-label">Langues parlées</div>
-        </div>
-        <div class="stat-item reveal reveal-delay-2">
-            <div class="stat-number">L3</div>
-            <div class="stat-label">Génie Télécom & TICs</div>
-        </div>
-        <div class="stat-item reveal reveal-delay-3">
-            <div class="stat-number">6+</div>
-            <div class="stat-label">Technologies maîtrisées</div>
+<!-- ══ HERO ══ -->
+<section id="accueil">
+    <div class="hero-grid-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="hero-left">
+        <p class="hero-tag" id="hero-tag">Développeur Web · Génie Télécom & TICs</p>
+        <h1 class="hero-name"><span class="glitch" data-text="ALIMI">ALIMI</span></h1>
+        <p class="hero-firstname">Mistourath</p>
+        <p class="hero-desc" id="hero-desc">Passionné par les nouvelles technologies, je conçois des solutions numériques innovantes alliant performance et design moderne. Basé au Bénin — orienté vers l'Afrique et le monde.</p>
+        <div class="hero-actions">
+            <a href="https://wa.me/22947814052" class="btn-primary" target="_blank" id="btn-contact">💬 Me Contacter</a>
+            <a href="#projets" class="btn-outline" id="btn-projects">→ Mes Projets</a>
+            <a href="cv_alimi_mistourath.pdf.pdf" download class="btn-cv" id="btn-cv">⬇ Télécharger CV</a>
         </div>
     </div>
+    <div class="hero-right">
+        <div class="hero-photo-wrap">
+            <div class="hero-photo-glow"></div>
+            <img src="image_professionel_de_mistourath.jpg.jpeg" alt="ALIMI Mistourath" class="hero-photo">
+        </div>
+    </div>
+    <div class="scroll-hint"><div class="scroll-hint-line"></div></div>
+</section>
 
-    <!-- ── À PROPOS ── -->
-    <div id="apropos">
-        <div class="section">
-            <div class="section-header reveal">
-                <p class="section-tag">Qui suis-je</p>
-                <h2 class="section-title">Ingénieur en devenir,<br><em>créateur par passion</em></h2>
+<!-- ══ STATS ══ -->
+<div class="stats-bar">
+    <div class="stat-item reveal"><div class="stat-num">3+</div><div class="stat-lbl" id="stat-lbl-1">Projets web</div></div>
+    <div class="stat-item reveal reveal-d1"><div class="stat-num">04</div><div class="stat-lbl" id="stat-lbl-2">Langues parlées</div></div>
+    <div class="stat-item reveal reveal-d2"><div class="stat-num">L3</div><div class="stat-lbl" id="stat-lbl-3">Génie Télécom & TICs</div></div>
+    <div class="stat-item reveal reveal-d3"><div class="stat-num">6+</div><div class="stat-lbl" id="stat-lbl-4">Technologies</div></div>
+</div>
+
+<!-- ══ À PROPOS ══ -->
+<div id="apropos">
+    <div class="section">
+        <div class="reveal">
+            <p class="section-tag" id="tag-apropos">À Propos</p>
+            <h2 class="section-title" id="title-apropos">Ingénieur en devenir,<br><span>créateur</span> par passion</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p id="about-p1">Passionné par le <strong>développement web</strong> et les <strong>nouvelles technologies</strong>, je conçois des solutions numériques qui répondent aux besoins du marché actuel. Mon parcours en <strong>Génie Télécom & TICs</strong> m'a permis d'acquérir des compétences solides en programmation et réseaux.</p>
+                <div class="terminal-box">
+                    <div class="terminal-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+                    <div class="terminal-body">
+                        <div class="t-line"><span class="t-prompt">~/alimi $</span>&nbsp;<span class="t-cmd">whoami</span></div>
+                        <div class="t-line"><span class="t-val" id="term-who">→ Développeur Web &amp; Étudiant Génie Télécom</span></div>
+                        <div class="t-line" style="margin-top:0.5rem"><span class="t-prompt">~/alimi $</span>&nbsp;<span class="t-cmd">cat objectif.txt</span></div>
+                        <div class="t-line"><span class="t-val" id="term-obj1">"Devenir expert en Cybersécurité</span></div>
+                        <div class="t-line"><span class="t-val">&nbsp;et contribuer à la transformation</span></div>
+                        <div class="t-line"><span class="t-val">&nbsp;digitale de l'Afrique."</span></div>
+                        <div class="t-line" style="margin-top:0.5rem"><span class="t-prompt">~/alimi $</span>&nbsp;<span class="t-cmd">status</span></div>
+                        <div class="t-line"><span class="t-comment" id="term-status">// ● disponible pour projets &amp; collaborations</span></div>
+                    </div>
+                </div>
+                <div class="langs-row">
+                    <span class="lang-chip">🇫🇷 Français</span>
+                    <span class="lang-chip">🇬🇧 Anglais</span>
+                    <span class="lang-chip">🗣 Yoruba</span>
+                    <span class="lang-chip">🗣 Fon</span>
+                </div>
             </div>
-            <div class="about-grid">
-                <div class="about-text reveal">
-                    <p>
-                        Passionné par le <strong>développement web</strong> et les <strong>nouvelles technologies</strong>, je m'efforce de créer des solutions numériques innovantes qui répondent aux besoins actuels du marché. Mon parcours académique en <strong>Génie Télécom & TICs</strong> m'a permis d'acquérir des compétences solides en programmation et en réseau.
-                    </p>
-                    <div class="about-quote">
-                        <p>"Mon objectif est de devenir un expert en télécommunications et de participer activement à la transformation digitale en Afrique et dans le monde."</p>
-                    </div>
-                    <p>
-                        Doté d'un <strong>esprit créatif</strong>, d'un sens aigu de l'organisation et d'une grande capacité à travailler en équipe, je suis constamment en quête de nouveaux défis pour enrichir mes compétences.
-                    </p>
-                    <div class="languages-badges">
-                        <span class="lang-badge">🇫🇷 Français</span>
-                        <span class="lang-badge">🇬🇧 Anglais</span>
-                        <span class="lang-badge">🗣 Yoruba</span>
-                        <span class="lang-badge">🗣 Fon</span>
-                    </div>
-                </div>
-                <div class="about-details reveal reveal-delay-2">
-                    <div class="detail-row">
-                        <span class="detail-label">Nationalité</span>
-                        <span class="detail-value">Béninoise 🇧🇯</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Formation</span>
-                        <span class="detail-value">Licence 3 — Génie Télécom & TICs</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Email</span>
-                        <span class="detail-value">mistourarhalimi@gmail.com</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Téléphone</span>
-                        <span class="detail-value">+229 47 814 052</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">WhatsApp</span>
-                        <span class="detail-value">+229 57 754 868</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Disponibilité</span>
-                        <span class="detail-value" style="color: var(--gold);">● Disponible</span>
-                    </div>
-                </div>
+            <div class="reveal reveal-d2">
+                <table class="info-table">
+                    <tr><td id="lbl-nat">Nationalité</td><td id="val-nat">Béninoise 🇧🇯</td></tr>
+                    <tr><td id="lbl-form">Formation</td><td id="val-form">Licence 3 — Génie Télécom & TICs</td></tr>
+                    <tr><td id="lbl-email">Email</td><td>mistourarhalimi@gmail.com</td></tr>
+                    <tr><td id="lbl-tel">Téléphone</td><td>+229 47 814 052</td></tr>
+                    <tr><td id="lbl-wa">WhatsApp</td><td>+229 57 754 868</td></tr>
+                    <tr><td id="lbl-statut">Statut</td><td><span class="status-dot" id="val-statut">Disponible</span></td></tr>
+                </table>
             </div>
         </div>
     </div>
+</div>
 
-    <div class="gold-divider"></div>
+<div class="cyber-divider"></div>
 
-    <!-- ── COMPÉTENCES ── -->
-    <div id="competences">
-        <div class="section">
-            <div class="section-header reveal">
-                <p class="section-tag">Expertises</p>
-                <h2 class="section-title">Mes domaines<br><em>de compétence</em></h2>
+<!-- ══ PARCOURS ══ -->
+<div id="parcours">
+    <div class="section">
+        <div class="reveal">
+            <p class="section-tag" id="tag-parcours">Parcours</p>
+            <h2 class="section-title" id="title-parcours">Mon <span>parcours</span><br>académique & pro</h2>
+        </div>
+        <div class="timeline">
+            <div class="tl-item reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-date" id="tl-date-1">2025 — 2026 — EN COURS</div>
+                <div class="tl-box">
+                    <div class="tl-title" id="tl-title-1">Licence 3 — Génie Télécom & TICs</div>
+                    <div class="tl-place" id="tl-place-1">📍 Université Catholique de l'Afrique de l'Ouest · Bénin</div>
+                    <div class="tl-desc" id="tl-desc-1">Approfondissement en réseaux, protocoles de communication, programmation avancée et technologies de l'information et de la communication.</div>
+                </div>
             </div>
-            <div class="skills-layout">
-                <div class="skill-block reveal">
-                    <span class="skill-icon">💻</span>
-                    <h3>Développement Web</h3>
-                    <ul>
-                        <li>HTML5 — Structure sémantique</li>
-                        <li>CSS3 — Design moderne & animations</li>
-                        <li>JavaScript — Interactivité dynamique</li>
-                        <li>Sites vitrines professionnels</li>
-                        <li>Design responsive</li>
-                    </ul>
+            <div class="tl-item reveal reveal-d1">
+                <div class="tl-dot"></div>
+                <div class="tl-date" id="tl-date-2">2025</div>
+                <div class="tl-box">
+                    <div class="tl-title" id="tl-title-2">Stage Académique — Développement Web</div>
+                    <div class="tl-place" id="tl-place-2">🏢 Entreprise Anyxtech · Bénin</div>
+                    <div class="tl-desc" id="tl-desc-2">Réalisation d'un site vitrine professionnel complet pour l'entreprise : conception, développement.</div>
+                    <div class="tl-desc" id="tl-desc-2b">🛠 Formation Connecteam — Gestion d'équipe & RH : test pratique sur une entreprise fictive, gestion des plannings, communication interne, suivi des employés.</div>
                 </div>
-                <div class="skill-block reveal reveal-delay-1">
-                    <span class="skill-icon">⚙️</span>
-                    <h3>Programmation</h3>
-                    <ul>
-                        <li>Java — Programmation orientée objet</li>
-                        <li>Langage C — Programmation système</li>
-                        <li>Algorithmique avancée</li>
-                        <li>Résolution de problèmes</li>
-                    </ul>
+            </div>
+            <div class="tl-item reveal reveal-d2">
+                <div class="tl-dot"></div>
+                <div class="tl-date" id="tl-date-3">2024 — 2025</div>
+                <div class="tl-box">
+                    <div class="tl-title" id="tl-title-3">Licence 2 — Génie Télécom & TICs</div>
+                    <div class="tl-place" id="tl-place-3">📍 Université Catholique de l'Afrique de l'Ouest · Bénin</div>
+                    <div class="tl-desc" id="tl-desc-3">Maîtrise des bases de la programmation orientée objet (Java, C), des réseaux informatiques et des fondamentaux du développement web.</div>
                 </div>
-                <div class="skill-block reveal reveal-delay-2">
-                    <span class="skill-icon">🎨</span>
-                    <h3>Design & Créativité</h3>
-                    <ul>
-                        <li>Adobe Photoshop — Retouche photo</li>
-                        <li>Graphisme professionnel</li>
-                        <li>Identité visuelle & branding</li>
-                        <li>Design thinking</li>
-                    </ul>
-                </div>
-                <div class="skill-block reveal reveal-delay-1">
-                    <span class="skill-icon">🤖</span>
-                    <h3>Intelligence Artificielle</h3>
-                    <ul>
-                        <li>Claude AI — Assistant avancé</li>
-                        <li>Deepseek — Analyse de données</li>
-                        <li>Grok — Automatisation</li>
-                        <li>Intégration IA dans les projets</li>
-                    </ul>
-                </div>
-                <div class="skill-block reveal reveal-delay-2">
-                    <span class="skill-icon">📡</span>
-                    <h3>Télécommunications</h3>
-                    <ul>
-                        <li>Réseaux informatiques</li>
-                        <li>Protocoles de communication</li>
-                        <li>Infrastructure télécom</li>
-                        <li>Technologies TICs</li>
-                    </ul>
-                </div>
-                <div class="skill-block reveal reveal-delay-3">
-                    <span class="skill-icon">🎯</span>
-                    <h3>Soft Skills</h3>
-                    <ul>
-                        <li>Travail en équipe collaboratif</li>
-                        <li>Organisation et rigueur</li>
-                        <li>Créativité et innovation</li>
-                        <li>Dynamisme et proactivité</li>
-                    </ul>
+            </div>
+            <div class="tl-item reveal reveal-d3">
+                <div class="tl-dot"></div>
+                <div class="tl-date" id="tl-date-4">2023 — 2024</div>
+                <div class="tl-box">
+                    <div class="tl-title" id="tl-title-4">Licence 1 — Génie Télécom & TICs</div>
+                    <div class="tl-place" id="tl-place-4">📍 Université Catholique de l'Afrique de l'Ouest · Bénin</div>
+                    <div class="tl-desc" id="tl-desc-4">Introduction aux télécommunications, mathématiques appliquées, algorithmique et bases des systèmes d'information.</div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <div class="gold-divider"></div>
+<div class="cyber-divider"></div>
 
-    <!-- ── PROJETS ── -->
-    <div id="projets">
-        <div class="section">
-            <div class="section-header reveal">
-                <p class="section-tag">Portfolio</p>
-                <h2 class="section-title">Réalisations<br><em>& projets</em></h2>
+<!-- ══ COMPÉTENCES ══ -->
+<div id="competences">
+    <div class="section">
+        <div class="reveal">
+            <p class="section-tag" id="tag-competences">Expertises</p>
+            <h2 class="section-title" id="title-competences">Domaines de<br><span>compétence</span></h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-block reveal"><div class="skill-num">01 /</div><h3>💻 Développement Web</h3><ul><li>HTML5 — Structure sémantique</li><li>CSS3 — Design & animations</li><li>JavaScript — Interactivité</li><li>Sites vitrines professionnels</li><li>Responsive design</li></ul></div>
+            <div class="skill-block reveal reveal-d1"><div class="skill-num">02 /</div><h3>⚙️ Programmation</h3><ul><li>Java — Orienté objet</li><li>Langage C — Système</li><li>Algorithmique avancée</li><li>Résolution de problèmes</li></ul></div>
+            <div class="skill-block reveal reveal-d2"><div class="skill-num">03 /</div><h3>🎨 Design & Créativité</h3><ul><li>Adobe Photoshop</li><li>Graphisme professionnel</li><li>Identité visuelle</li><li>Design thinking</li></ul></div>
+            <div class="skill-block reveal reveal-d1"><div class="skill-num">04 /</div><h3>🤖 Intelligence Artificielle</h3><ul><li>Claude AI — Assistant avancé</li><li>Deepseek — Data analysis</li><li>Grok — Automatisation</li><li>Intégration IA dans projets</li></ul></div>
+            <div class="skill-block reveal reveal-d2"><div class="skill-num">05 /</div><h3>📡 Télécommunications</h3><ul><li>Réseaux informatiques</li><li>Protocoles de communication</li><li>Infrastructure télécom</li><li>Technologies TICs</li></ul></div>
+            <div class="skill-block reveal reveal-d3"><div class="skill-num">06 /</div><h3>🎯 Soft Skills</h3><ul><li>Travail en équipe</li><li>Organisation & rigueur</li><li>Créativité & innovation</li><li>Dynamisme & proactivité</li></ul></div>
+        </div>
+
+        <!-- SKILL BARS -->
+        <div id="skill-bars" style="margin-top:4rem;">
+            <div class="reveal" style="margin-bottom:2.5rem;">
+                <p class="section-tag" id="tag-niveaux">Niveaux</p>
+                <h3 id="title-niveaux" style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:#fff;letter-spacing:-0.5px;">Maîtrise <span style="color:var(--cyan)">technique</span></h3>
             </div>
-            <div class="projects-layout">
-                <div class="project-card reveal">
-                    <span class="project-number">01</span>
-                    <div class="project-top">
-                        <p class="project-category">Site Vitrine · Agriculture</p>
-                        <h3 class="project-title">Plateforme Cuniculture</h3>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-desc">Conception et développement d'un site web professionnel pour une entreprise spécialisée dans l'élevage de lapins.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">HTML5</span>
-                            <span class="project-tag">CSS3</span>
-                            <span class="project-tag">JavaScript</span>
-                        </div>
-                        <ul class="project-features">
-                            <li>Design responsive et moderne</li>
-                            <li>Présentation des services</li>
-                            <li>Galerie photos professionnelle</li>
-                            <li>Formulaire de contact intégré</li>
-                        </ul>
-                    </div>
+            <div class="skill-bars-grid reveal">
+                <div>
+                    <div class="bar-item"><div class="bar-header"><span class="bar-name">HTML5</span><span class="bar-pct">80%</span></div><div class="bar-track"><div class="bar-fill" data-target="80"></div></div></div>
+                    <div class="bar-item"><div class="bar-header"><span class="bar-name">CSS3 & Animations</span><span class="bar-pct">82%</span></div><div class="bar-track"><div class="bar-fill" data-target="82"></div></div></div>
+                    <div class="bar-item"><div class="bar-header"><span class="bar-name">JavaScript</span><span class="bar-pct">70%</span></div><div class="bar-track"><div class="bar-fill" data-target="70"></div></div></div>
+                    <div class="bar-item"><div class="bar-header"><span class="bar-name">Java (POO)</span><span class="bar-pct">65%</span></div><div class="bar-track"><div class="bar-fill" data-target="65"></div></div></div>
                 </div>
-                <div class="project-card reveal reveal-delay-1">
-                    <span class="project-number">02</span>
-                    <div class="project-top">
-                        <p class="project-category">Site Vitrine · Corporate · Stage</p>
-                        <h3 class="project-title">Site Web Entreprise</h3>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-desc">Site vitrine d'entreprise réalisé durant mon stage professionnel pour renforcer l'image de marque et la visibilité en ligne.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">HTML5</span>
-                            <span class="project-tag">CSS3</span>
-                            <span class="project-tag">JavaScript</span>
-                        </div>
-                        <ul class="project-features">
-                            <li>Interface responsive et intuitive</li>
-                            <li>Optimisation SEO</li>
-                            <li>Design professionnel</li>
-                            <li>Mise en valeur des services</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="project-card reveal reveal-delay-2">
-                    <span class="project-number">03</span>
-                    <div class="project-top">
-                        <p class="project-category">Portfolio · Personnel</p>
-                        <h3 class="project-title">Portfolio Dynamique</h3>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-desc">Portfolio interactif et moderne présentant mes compétences et réalisations avec un design élégant noir et or.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">HTML5</span>
-                            <span class="project-tag">CSS3</span>
-                            <span class="project-tag">JavaScript</span>
-                        </div>
-                        <ul class="project-features">
-                            <li>Animations fluides et modernes</li>
-                            <li>Design premium responsive</li>
-                            <li>Interface ultra-intuitive</li>
-                            <li>Intégration WhatsApp & Email</li>
-                        </ul>
-                    </div>
+                <div>
+                    <div class="bar-item"><div class="bar-header"><span class="bar-name">Langage C</span><span class="bar-pct">60%</span></div><div class="bar-track"><div class="bar-fill" data-target="60"></div></div></div>
+                    <div class="bar-item"><div class="bar-header"><span class="bar-name">Adobe Photoshop</span><span class="bar-pct">85%</span></div><div class="bar-track"><div class="bar-fill" data-target="85"></div></div></div>
+                    <div class="bar-item"><div class="bar-header"><span class="bar-name">Réseaux & Télécom</span><span class="bar-pct">50%</span></div><div class="bar-track"><div class="bar-fill" data-target="50"></div></div></div>
+                    <div class="bar-item"><div class="bar-header"><span class="bar-name">Outils IA (Claude, Grok…)</span><span class="bar-pct">90%</span></div><div class="bar-track"><div class="bar-fill" data-target="90"></div></div></div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <div class="gold-divider"></div>
+<div class="cyber-divider"></div>
 
-    <!-- ── CONTACT ── -->
-    <div id="contact">
-        <div class="section">
-            <div class="section-header reveal">
-                <p class="section-tag">Travaillons ensemble</p>
-                <h2 class="section-title">Démarrons<br><em>une collaboration</em></h2>
+<!-- ══ PROJETS ══ -->
+<div id="projets">
+    <div class="section">
+        <div class="reveal">
+            <p class="section-tag" id="tag-portfolio">Portfolio</p>
+            <h2 class="section-title" id="title-projets">Réalisations<br>& <span>projets</span></h2>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card reveal">
+                <div class="project-header"><span class="project-num">PRJ_01</span><span class="project-status">DEPLOYED</span></div>
+                <div class="project-body">
+                    <p class="project-cat">Site Vitrine · Agriculture</p>
+                    <h3 class="project-title">Plateforme Cuniculture</h3>
+                    <p class="project-desc">Site web professionnel pour une entreprise spécialisée dans l'élevage de lapins. Design responsive et moderne.</p>
+                    <div class="project-tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JS</span></div>
+                    <ul class="project-features"><li>Design responsive moderne</li><li>Galerie photos professionnelle</li><li>Formulaire de contact</li><li>Présentation des services</li></ul>
+                    <span class="project-link-disabled">🔒 Lien privé (client)</span>
+                </div>
             </div>
-            <div class="contact-layout">
-                <div class="contact-left reveal">
-                    <h3>Disponible pour vos <em>projets</em></h3>
-                    <p>N'hésitez pas à me contacter pour toute opportunité de collaboration, stage ou projet web. Je réponds dans les plus brefs délais.</p>
-                    <div class="contact-links">
-                        <a href="mailto:mistourarhalimi@gmail.com" class="contact-link-row">
-                            <div class="contact-link-icon">✉</div>
-                            <div>
-                                <div class="contact-link-label">Email</div>
-                                <div class="contact-link-text">mistourarhalimi@gmail.com</div>
-                            </div>
-                        </a>
-                        <a href="tel:+22947814052" class="contact-link-row">
-                            <div class="contact-link-icon">📞</div>
-                            <div>
-                                <div class="contact-link-label">Téléphone</div>
-                                <div class="contact-link-text">+229 47 814 052</div>
-                            </div>
-                        </a>
-                        <a href="https://wa.me/22957754868" target="_blank" class="contact-link-row">
-                            <div class="contact-link-icon">💬</div>
-                            <div>
-                                <div class="contact-link-label">WhatsApp</div>
-                                <div class="contact-link-text">+229 57 754 868</div>
-                            </div>
-                        </a>
-                    </div>
-                    <a href="https://wa.me/22947814052" class="whatsapp-cta" target="_blank">
-                        💬 Démarrer une conversation
+            <div class="project-card reveal reveal-d1">
+                <div class="project-header"><span class="project-num">PRJ_02</span><span class="project-status">DEPLOYED</span></div>
+                <div class="project-body">
+                    <p class="project-cat">Site Vitrine · Corporate · Stage</p>
+                    <h3 class="project-title">Site Web Anyxtech</h3>
+                    <p class="project-desc">Site vitrine réalisé en stage chez Anyxtech pour renforcer l'image de marque et la visibilité en ligne.</p>
+                    <div class="project-tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JS</span></div>
+                    <ul class="project-features"><li>Interface responsive intuitive</li><li>Optimisation SEO</li><li>Design professionnel</li><li>Mise en valeur des services</li></ul>
+                    <span class="project-link-disabled">🔒 Lien privé (stage)</span>
+                </div>
+            </div>
+            <div class="project-card reveal reveal-d2">
+                <div class="project-header"><span class="project-num">PRJ_03</span><span class="project-status">DEPLOYED</span></div>
+                <div class="project-body">
+                    <p class="project-cat">Portfolio · Personnel</p>
+                    <h3 class="project-title">Portfolio Dynamique</h3>
+                    <p class="project-desc">Portfolio interactif avec design tech, fond Matrix binaire, animations fluides et intégration multi-canal.</p>
+                    <div class="project-tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JS</span></div>
+                    <ul class="project-features"><li>Fond Matrix animé</li><li>Effet glitch sur le nom</li><li>Curseur personnalisé</li><li>Écran de chargement</li></ul>
+                    <a href="#accueil" class="project-link">→ Vous y êtes déjà !</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="cyber-divider"></div>
+
+<!-- ══ CONTACT ══ -->
+<div id="contact">
+    <div class="section">
+        <div class="reveal">
+            <p class="section-tag" id="tag-contact">Contact</p>
+            <h2 class="section-title" id="title-contact">Démarrons une<br><span>collaboration</span></h2>
+        </div>
+        <div class="contact-layout">
+            <div class="contact-left reveal">
+                <h3 id="contact-h3">Disponible pour vos <span>projets</span></h3>
+                <p id="contact-p">N'hésitez pas à me contacter pour toute opportunité : collaboration, stage ou projet web. Je réponds rapidement.</p>
+                <div class="contact-links">
+                    <a href="mailto:mistourarhalimi@gmail.com" class="contact-row">
+                        <div class="contact-icon">✉</div>
+                        <div class="contact-info-text"><span class="contact-lbl" id="lbl-c-email">Email</span><span class="contact-val">mistourarhalimi@gmail.com</span></div>
+                    </a>
+                    <a href="tel:+22947814052" class="contact-row">
+                        <div class="contact-icon">☎</div>
+                        <div class="contact-info-text"><span class="contact-lbl" id="lbl-c-tel">Téléphone</span><span class="contact-val">+229 47 814 052</span></div>
+                    </a>
+                    <a href="https://wa.me/22957754868" target="_blank" class="contact-row">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-info-text"><span class="contact-lbl" id="lbl-c-wa">WhatsApp</span><span class="contact-val">+229 57 754 868</span></div>
+                    </a>
+                    <a href="https://github.com/mistouralimi/alimi" target="_blank" class="contact-row">
+                        <div class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></div>
+                        <div class="contact-info-text"><span class="contact-lbl">GitHub</span><span class="contact-val">github.com/mistouralimi</span></div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mistoura-akimey-04a710331" target="_blank" class="contact-row">
+                        <div class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+                        <div class="contact-info-text"><span class="contact-lbl">LinkedIn</span><span class="contact-val">Mistoura Akimey</span></div>
                     </a>
                 </div>
-                <div class="contact-form reveal reveal-delay-2">
-                    <form action="https://formsubmit.co/mistourarhalimi@gmail.com" method="POST">
-                        <input type="hidden" name="_subject" value="Nouveau message depuis votre portfolio !">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="text" name="_honey" style="display:none">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="name">Nom complet</label>
-                                <input type="text" name="name" id="name" placeholder="Jean Dupont" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Email</label>
-                                <input type="email" name="email" id="email" placeholder="vous@email.com" required>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Sujet</label>
-                            <input type="text" name="subject" id="subject" placeholder="Objet de votre message" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea name="message" id="message" placeholder="Décrivez votre projet ou votre demande..." required></textarea>
-                        </div>
-                        <button type="submit" class="submit-btn">Envoyer le message →</button>
-                    </form>
+                <a href="https://wa.me/22947814052" class="wa-btn" target="_blank" id="wa-btn">💬 Ouvrir WhatsApp</a>
+            </div>
+            <div class="contact-form reveal reveal-d2">
+                <div class="form-top-bar">
+                    <div class="form-dot form-dot-r"></div>
+                    <div class="form-dot form-dot-y"></div>
+                    <div class="form-dot form-dot-g"></div>
+                    <span class="form-title" id="form-title">message.send()</span>
                 </div>
+                <form action="https://formsubmit.co/mistourarhalimi@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="Nouveau message depuis votre portfolio !">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="text" name="_honey" style="display:none">
+                    <div class="form-row">
+                        <div class="form-group"><label id="label-name">Nom complet</label><input type="text" name="name" id="input-name" placeholder="Jean Dupont" required></div>
+                        <div class="form-group"><label id="label-email">Email</label><input type="email" name="email" placeholder="vous@email.com" required></div>
+                    </div>
+                    <div class="form-group"><label id="label-subject">Sujet</label><input type="text" name="subject" id="input-subject" placeholder="Objet de votre message" required></div>
+                    <div class="form-group"><label id="label-message">Message</label><textarea name="message" id="input-message" placeholder="Décrivez votre projet..." required></textarea></div>
+                    <button type="submit" class="submit-btn" id="submit-btn">Envoyer le message →</button>
+                </form>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Footer -->
-    <footer>
-        <span class="footer-logo">ALIMI MISTOURATH</span>
-        <p class="footer-copy">&copy; 2025 — Développé avec <span>♥</span> au Bénin</p>
-        <div class="footer-links">
-            <a href="#accueil">Accueil</a>
-            <a href="#projets">Projets</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </footer>
+<!-- ══ FOOTER ══ -->
+<footer>
+    <span class="footer-logo">ALIMI_MISTOURATH</span>
+    <p class="footer-copy" id="footer-copy">&copy; 2025 — Développé par Mistourath avec <span>♥</span> au Bénin 🇧🇯</p>
+    <div class="footer-socials">
+        <a href="https://github.com/mistouralimi/alimi" target="_blank" class="footer-social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/mistoura-akimey-04a710331" target="_blank" class="footer-social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+    </div>
+</footer>
 
-    <script>
-        // Custom cursor
-        const cursor = document.getElementById('cursor');
-        const cursorRing = document.getElementById('cursorRing');
-        let cx = 0, cy = 0, rx = 0, ry = 0;
-        document.addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; });
-        function animateCursor() {
-            cursor.style.left = cx + 'px';
-            cursor.style.top = cy + 'px';
-            rx += (cx - rx) * 0.12;
-            ry += (cy - ry) * 0.12;
-            cursorRing.style.left = rx + 'px';
-            cursorRing.style.top = ry + 'px';
-            requestAnimationFrame(animateCursor);
+<script>
+// ══ LOADER MATRIX ══
+(function(){
+    const c=document.getElementById('loader-matrix');
+    const ctx=c.getContext('2d');
+    c.width=window.innerWidth; c.height=window.innerHeight;
+    const chars='01'.split('');
+    const fs=14; const cols=Math.floor(c.width/fs);
+    const drops=Array(cols).fill(1);
+    function draw(){
+        ctx.fillStyle='rgba(2,4,8,0.05)';
+        ctx.fillRect(0,0,c.width,c.height);
+        ctx.fillStyle='#00FF88';
+        ctx.font=fs+'px Share Tech Mono,monospace';
+        drops.forEach((y,i)=>{
+            ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*fs,y*fs);
+            if(y*fs>c.height&&Math.random()>0.975) drops[i]=0;
+            drops[i]++;
+        });
+    }
+    setInterval(draw,40);
+})();
+
+// ══ LOADER PROGRESS ══
+const loaderMsgs={
+    fr:['Chargement des modules...','Initialisation Matrix...','Compilation des compétences...','Déploiement du portfolio...','Bienvenue dans mon univers !'],
+    en:['Loading modules...','Initializing Matrix...','Compiling skills...','Deploying portfolio...','Welcome to my world !']
+};
+let pct=0, currentLang='fr';
+const loaderBar=document.getElementById('loader-bar');
+const loaderPct=document.getElementById('loader-pct');
+const loaderMsg=document.getElementById('loader-msg');
+const loaderEl=document.getElementById('loader');
+const loaderInterval=setInterval(()=>{
+    pct+=Math.random()*4+1;
+    if(pct>100) pct=100;
+    loaderBar.style.width=pct+'%';
+    loaderPct.textContent=Math.floor(pct)+'%';
+    loaderMsg.textContent=loaderMsgs[currentLang][Math.min(Math.floor(pct/25),4)];
+    if(pct>=100){ clearInterval(loaderInterval); setTimeout(()=>{ loaderEl.classList.add('hide'); },500); }
+},60);
+
+// ══ MAIN MATRIX ══
+(function(){
+    const canvas=document.getElementById('matrix-canvas');
+    const ctx=canvas.getContext('2d');
+    function resize(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
+    resize(); window.addEventListener('resize',resize);
+    const chars='01010101001101001100111010110010111001011010011101001011001110100110AB01EF0CF1D01A011001110100101101101001<>{}[]|_-=+#%$@'.split('');
+    const fs=14;
+    let cols=Math.floor(canvas.width/fs);
+    let drops=Array(cols).fill(0).map(()=>Math.random()*-100);
+    let speeds=Array(cols).fill(0).map(()=>0.3+Math.random()*0.7);
+    function draw(){
+        ctx.fillStyle='rgba(2,4,8,0.04)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+        for(let i=0;i<drops.length;i++){
+            const char=chars[Math.floor(Math.random()*chars.length)];
+            const y=drops[i]*fs; const x=i*fs; const b=Math.random();
+            if(drops[i]>1&&Math.random()>0.95){ ctx.fillStyle='#FFFFFF'; ctx.font=`bold ${fs}px 'Share Tech Mono',monospace`; }
+            else if(b>0.92){ ctx.fillStyle='#00FF88'; ctx.font=`${fs}px 'Share Tech Mono',monospace`; }
+            else if(b>0.7){ ctx.fillStyle='#00F0FF'; ctx.font=`${fs}px 'Share Tech Mono',monospace`; }
+            else{ ctx.fillStyle='rgba(0,200,120,0.8)'; ctx.font=`${fs}px 'Share Tech Mono',monospace`; }
+            ctx.fillText(char,x,y);
+            if(y>canvas.height&&Math.random()>0.975) drops[i]=0;
+            drops[i]+=speeds[i];
         }
-        animateCursor();
-        document.querySelectorAll('a, button, .skill-block, .project-card').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursor.style.transform = 'translate(-50%,-50%) scale(2)';
-                cursorRing.style.width = '55px';
-                cursorRing.style.height = '55px';
-                cursorRing.style.opacity = '1';
-            });
-            el.addEventListener('mouseleave', () => {
-                cursor.style.transform = 'translate(-50%,-50%) scale(1)';
-                cursorRing.style.width = '36px';
-                cursorRing.style.height = '36px';
-                cursorRing.style.opacity = '0.5';
-            });
-        });
+        cols=Math.floor(canvas.width/fs);
+        while(drops.length<cols){ drops.push(0); speeds.push(0.3+Math.random()*0.7); }
+    }
+    setInterval(draw,40);
+})();
 
-        // Navbar scroll
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 60);
-        });
+// ══ CURSOR ══
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let cx=0,cy=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;});
+(function tick(){
+    cursor.style.left=cx+'px'; cursor.style.top=cy+'px';
+    rx+=(cx-rx)*0.1; ry+=(cy-ry)*0.1;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button,.skill-block,.project-card,.tl-box').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
+});
 
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(a => {
-            a.addEventListener('click', e => {
-                const target = document.querySelector(a.getAttribute('href'));
-                if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-            });
-        });
+// ══ NAVBAR ══
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
 
-        // Reveal on scroll
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
+// ══ SMOOTH SCROLL ══
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+        const t=document.querySelector(a.getAttribute('href'));
+        if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+});
+
+// ══ REVEAL ══
+const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            e.target.classList.add('visible');
+            e.target.querySelectorAll('.bar-fill').forEach(bar=>{
+                setTimeout(()=>{ bar.style.width=bar.dataset.target+'%'; },100);
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-    </script>
+            obs.unobserve(e.target);
+        }
+    });
+},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ══ LANG DROPDOWN ══
+function toggleLangDropdown(){
+    document.getElementById('langSwitcher').classList.toggle('open');
+}
+// Close dropdown when clicking outside
+document.addEventListener('click', e => {
+    const sw = document.getElementById('langSwitcher');
+    if(sw && !sw.contains(e.target)) sw.classList.remove('open');
+});
+const backTop=document.getElementById('back-top');
+window.addEventListener('scroll',()=>backTop.classList.toggle('visible',scrollY>400));
+
+// ══ TRADUCTION FR / EN ══
+const t = {
+    fr: {
+        'nav-apropos':'À_Propos','nav-parcours':'Parcours','nav-competences':'Skills','nav-projets':'Projets','nav-contact':'Contact',
+        'hero-tag':'Développeur Web · Génie Télécom & TICs',
+        'hero-desc':'Passionné par les nouvelles technologies, je conçois des solutions numériques innovantes alliant performance et design moderne. Basé au Bénin — orienté vers l\'Afrique et le monde.',
+        'btn-contact':'💬 Me Contacter','btn-projects':'→ Mes Projets','btn-cv':'⬇ Télécharger CV',
+        'stat-lbl-1':'Projets web','stat-lbl-2':'Langues parlées','stat-lbl-3':'Génie Télécom & TICs','stat-lbl-4':'Technologies',
+        'tag-apropos':'À Propos','title-apropos':'Ingénieur en devenir,<br><span>créateur</span> par passion',
+        'about-p1':'Passionné par le <strong>développement web</strong> et les <strong>nouvelles technologies</strong>, je conçois des solutions numériques qui répondent aux besoins du marché actuel. Mon parcours en <strong>Génie Télécom & TICs</strong> m\'a permis d\'acquérir des compétences solides en programmation et réseaux.',
+        'term-who':'→ Développeur Web &amp; Étudiant Génie Télécom',
+        'term-obj1':'"Devenir expert en Cybersécurité',
+        'term-status':'// ● disponible pour projets &amp; collaborations',
+        'lbl-nat':'Nationalité','val-nat':'Béninoise 🇧🇯','lbl-form':'Formation','val-form':'Licence 3 — Génie Télécom & TICs',
+        'lbl-email':'Email','lbl-tel':'Téléphone','lbl-wa':'WhatsApp','lbl-statut':'Statut','val-statut':'Disponible',
+        'tag-parcours':'Parcours','title-parcours':'Mon <span>parcours</span><br>académique & pro',
+        'tl-date-1':'2025 — 2026 — EN COURS','tl-title-1':'Licence 3 — Génie Télécom & TICs','tl-place-1':'📍 Université Catholique de l\'Afrique de l\'Ouest · Bénin','tl-desc-1':'Approfondissement en réseaux, protocoles de communication, programmation avancée et technologies de l\'information et de la communication.',
+        'tl-date-2':'2025','tl-title-2':'Stage Académique — Développement Web','tl-place-2':'🏢 Entreprise Anyxtech · Bénin','tl-desc-2':'Réalisation d\'un site vitrine professionnel complet pour l\'entreprise : conception, développement.','tl-desc-2b':'🛠 Formation Connecteam — Gestion d\'équipe & RH : test pratique sur une entreprise fictive, gestion des plannings, communication interne, suivi des employés.',
+        'tl-date-3':'2024 — 2025','tl-title-3':'Licence 2 — Génie Télécom & TICs','tl-place-3':'📍 Université Catholique de l\'Afrique de l\'Ouest · Bénin','tl-desc-3':'Maîtrise des bases de la programmation orientée objet (Java, C), des réseaux informatiques et des fondamentaux du développement web.',
+        'tl-date-4':'2023 — 2024','tl-title-4':'Licence 1 — Génie Télécom & TICs','tl-place-4':'📍 Université Catholique de l\'Afrique de l\'Ouest · Bénin','tl-desc-4':'Introduction aux télécommunications, mathématiques appliquées, algorithmique et bases des systèmes d\'information.',
+        'tag-competences':'Expertises','title-competences':'Domaines de<br><span>compétence</span>',
+        'tag-niveaux':'Niveaux','title-niveaux':'Maîtrise <span style="color:var(--cyan)">technique</span>',
+        'tag-portfolio':'Portfolio','title-projets':'Réalisations<br>& <span>projets</span>',
+        'tag-contact':'Contact','title-contact':'Démarrons une<br><span>collaboration</span>',
+        'contact-h3':'Disponible pour vos <span>projets</span>',
+        'contact-p':'N\'hésitez pas à me contacter pour toute opportunité : collaboration, stage ou projet web. Je réponds rapidement.',
+        'lbl-c-email':'Email','lbl-c-tel':'Téléphone','lbl-c-wa':'WhatsApp',
+        'wa-btn':'💬 Ouvrir WhatsApp','form-title':'message.send()',
+        'label-name':'Nom complet','label-email':'Email','label-subject':'Sujet','label-message':'Message',
+        'ph-name':'Jean Dupont','ph-subject':'Objet de votre message','ph-message':'Décrivez votre projet...',
+        'submit-btn':'Envoyer le message →',
+        'footer-copy':'© 2025 — Développé par Mistourath avec <span>♥</span> au Bénin 🇧🇯',
+    },
+    en: {
+        'nav-apropos':'About','nav-parcours':'Journey','nav-competences':'Skills','nav-projets':'Projects','nav-contact':'Contact',
+        'hero-tag':'Web Developer · Telecom Engineering & ICTs',
+        'hero-desc':'Passionate about new technologies, I design innovative digital solutions combining performance and modern design. Based in Benin — focused on Africa and the world.',
+        'btn-contact':'💬 Contact Me','btn-projects':'→ My Projects','btn-cv':'⬇ Download CV',
+        'stat-lbl-1':'Web Projects','stat-lbl-2':'Languages spoken','stat-lbl-3':'Telecom Engineering & ICTs','stat-lbl-4':'Technologies',
+        'tag-apropos':'About','title-apropos':'Engineer in the making,<br><span>creator</span> by passion',
+        'about-p1':'Passionate about <strong>web development</strong> and <strong>new technologies</strong>, I design digital solutions that meet current market needs. My studies in <strong>Telecom Engineering & ICTs</strong> gave me solid skills in programming and networking.',
+        'term-who':'→ Web Developer &amp; Telecom Engineering Student',
+        'term-obj1':'"Become an expert in Cybersecurity',
+        'term-status':'// ● available for projects &amp; collaborations',
+        'lbl-nat':'Nationality','val-nat':'Beninese 🇧🇯','lbl-form':'Education','val-form':'Bachelor\'s Y3 — Telecom Engineering & ICTs',
+        'lbl-email':'Email','lbl-tel':'Phone','lbl-wa':'WhatsApp','lbl-statut':'Status','val-statut':'Available',
+        'tag-parcours':'Journey','title-parcours':'My academic<br>& <span>professional</span> journey',
+        'tl-date-1':'2025 — 2026 — ONGOING','tl-title-1':'Bachelor\'s Y3 — Telecom Engineering & ICTs','tl-place-1':'📍 Catholic University of West Africa · Benin','tl-desc-1':'Advanced networking, communication protocols, advanced programming and information and communication technologies.',
+        'tl-date-2':'2025','tl-title-2':'Academic Internship — Web Development','tl-place-2':'🏢 Anyxtech Company · Benin','tl-desc-2':'Full design and development of a professional showcase website for the company.','tl-desc-2b':'🛠 Connecteam Training — Team & HR Management: practical test on a fictional company, schedule management, internal communication, employee tracking.',
+        'tl-date-3':'2024 — 2025','tl-title-3':'Bachelor\'s Y2 — Telecom Engineering & ICTs','tl-place-3':'📍 Catholic University of West Africa · Benin','tl-desc-3':'Object-oriented programming (Java, C), computer networks and web development fundamentals.',
+        'tl-date-4':'2023 — 2024','tl-title-4':'Bachelor\'s Y1 — Telecom Engineering & ICTs','tl-place-4':'📍 Catholic University of West Africa · Benin','tl-desc-4':'Introduction to telecommunications, applied mathematics, algorithms and information systems fundamentals.',
+        'tag-competences':'Expertise','title-competences':'Areas of<br><span>expertise</span>',
+        'tag-niveaux':'Levels','title-niveaux':'Technical <span style="color:var(--cyan)">proficiency</span>',
+        'tag-portfolio':'Portfolio','title-projets':'Achievements<br>& <span>projects</span>',
+        'tag-contact':'Contact','title-contact':'Let\'s start a<br><span>collaboration</span>',
+        'contact-h3':'Available for your <span>projects</span>',
+        'contact-p':'Feel free to contact me for any opportunity: collaboration, internship or web project. I respond quickly.',
+        'lbl-c-email':'Email','lbl-c-tel':'Phone','lbl-c-wa':'WhatsApp',
+        'wa-btn':'💬 Open WhatsApp','form-title':'message.send()',
+        'label-name':'Full name','label-email':'Email','label-subject':'Subject','label-message':'Message',
+        'ph-name':'John Doe','ph-subject':'Subject of your message','ph-message':'Describe your project...',
+        'submit-btn':'Send message →',
+        'footer-copy':'© 2025 — Built by Mistourath with <span>♥</span> in Benin 🇧🇯',
+    }
+};
+
+function setLang(lang){
+    currentLang = lang;
+    const d = t[lang];
+    const set = (id, html) => { const el=document.getElementById(id); if(el) el.innerHTML=html; };
+    const setTxt = (id, txt) => { const el=document.getElementById(id); if(el) el.textContent=txt; };
+    const setPlh = (id, txt) => { const el=document.getElementById(id); if(el) el.placeholder=txt; };
+
+    // Nav
+    setTxt('nav-apropos',d['nav-apropos']); setTxt('nav-parcours',d['nav-parcours']);
+    setTxt('nav-competences',d['nav-competences']); setTxt('nav-projets',d['nav-projets']);
+    setTxt('nav-contact',d['nav-contact']);
+    // Hero
+    setTxt('hero-tag',d['hero-tag']); setTxt('hero-desc',d['hero-desc']);
+    setTxt('btn-contact',d['btn-contact']); setTxt('btn-projects',d['btn-projects']);
+    setTxt('btn-cv',d['btn-cv']);
+    // Stats
+    setTxt('stat-lbl-1',d['stat-lbl-1']); setTxt('stat-lbl-2',d['stat-lbl-2']);
+    setTxt('stat-lbl-3',d['stat-lbl-3']); setTxt('stat-lbl-4',d['stat-lbl-4']);
+    // About
+    set('tag-apropos','//' + d['tag-apropos']); set('title-apropos',d['title-apropos']);
+    set('about-p1',d['about-p1']); set('term-who',d['term-who']);
+    set('term-obj1',d['term-obj1']); set('term-status',d['term-status']);
+    setTxt('lbl-nat',d['lbl-nat']); setTxt('val-nat',d['val-nat']);
+    setTxt('lbl-form',d['lbl-form']); setTxt('val-form',d['val-form']);
+    setTxt('lbl-email',d['lbl-email']); setTxt('lbl-tel',d['lbl-tel']);
+    setTxt('lbl-wa',d['lbl-wa']); setTxt('lbl-statut',d['lbl-statut']); setTxt('val-statut',d['val-statut']);
+    // Timeline
+    set('tag-parcours','//' + d['tag-parcours']); set('title-parcours',d['title-parcours']);
+    for(let i=1;i<=4;i++){
+        setTxt('tl-date-'+i,d['tl-date-'+i]); setTxt('tl-title-'+i,d['tl-title-'+i]);
+        setTxt('tl-place-'+i,d['tl-place-'+i]); setTxt('tl-desc-'+i,d['tl-desc-'+i]);
+    }
+    setTxt('tl-desc-2b',d['tl-desc-2b']);
+    // Skills
+    set('tag-competences','//' + d['tag-competences']); set('title-competences',d['title-competences']);
+    set('tag-niveaux','//' + d['tag-niveaux']); set('title-niveaux',d['title-niveaux']);
+    // Projects
+    set('tag-portfolio','//' + d['tag-portfolio']); set('title-projets',d['title-projets']);
+    // Contact
+    set('tag-contact','//' + d['tag-contact']); set('title-contact',d['title-contact']);
+    set('contact-h3',d['contact-h3']); setTxt('contact-p',d['contact-p']);
+    setTxt('lbl-c-email',d['lbl-c-email']); setTxt('lbl-c-tel',d['lbl-c-tel']); setTxt('lbl-c-wa',d['lbl-c-wa']);
+    setTxt('wa-btn',d['wa-btn']); setTxt('form-title',d['form-title']);
+    setTxt('label-name',d['label-name']); setTxt('label-email',d['label-email']);
+    setTxt('label-subject',d['label-subject']); setTxt('label-message',d['label-message']);
+    setPlh('input-name',d['ph-name']); setPlh('input-subject',d['ph-subject']); setPlh('input-message',d['ph-message']);
+    setTxt('submit-btn',d['submit-btn']);
+    set('footer-copy',d['footer-copy']);
+    // Dropdown label + active state
+    document.getElementById('lang-current').textContent = lang.toUpperCase();
+    document.getElementById('btn-fr').classList.toggle('active', lang==='fr');
+    document.getElementById('btn-en').classList.toggle('active', lang==='en');
+    document.getElementById('langSwitcher').classList.remove('open');
+    document.documentElement.lang = lang;
+}
+</script>
 </body>
 </html>
